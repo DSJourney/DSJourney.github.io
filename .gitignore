@@ -1,3 +1,10 @@
+# macOS
 .DS_Store
 Icon*
+
+# Local Python setup
 .python-version
+
+# Working files from the Impeccable design plugin (mocks, review screenshots).
+# PRODUCT.md and DESIGN.md are the parts worth keeping, and they are committed.
+.impeccable/

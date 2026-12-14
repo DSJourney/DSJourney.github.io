@@ -1,0 +1,57 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+Every fact below was inferred from the repository and the owner's request, not confirmed in an interview. Correct anything that is wrong.
+
+## Platform
+
+web
+
+## Users
+
+- Hiring managers, recruiters and interviewers who arrive from a link in a resume, a LinkedIn profile or an email. They have a few minutes, often on a laptop between meetings or on a phone, and want to check seniority, scope and evidence quickly. (Inferred.)
+- Peers and collaborators who want to see what Diego has built. (Inferred.)
+
+## Product Purpose
+
+A personal site for Diego Losada Cavestany: a short introduction, the full resume with a PDF download, and a portfolio of selected projects. Success means a visitor can tell within one screen who Diego is and what level he works at, and can reach the resume, the PDF and a way to contact him without hunting. (Inferred.)
+
+## Positioning
+
+A data science and analytics lead with an unusual mix: large-scale operations analytics at Meta, a founder and CFO exit, and PMP-certified program leadership across 21 countries. The site should let that record speak in his own words and numbers. (Inferred from the resume.)
+
+## Operating Context
+
+Static HTML and CSS served by GitHub Pages from the root of the `master` branch. No build step. Pages are edited by hand, so the markup has to stay readable for someone who is not a front-end developer.
+
+## Capabilities and Constraints
+
+- Three pages: home (`/`), resume (`/resume/`), portfolio (`/portfolio/`).
+- The resume PDF lives at `/resume/resume.pdf`. Older links to that path must keep working.
+- Old URLs (`/resume/resume.html`, `/resume/portfolio.html`) redirect to the new ones.
+- Google Tag Manager (`GTM-TPCPSC2`) is on every page.
+- No JavaScript is required to read any page.
+- The resume PDF is the source of truth for resume content. Do not add claims that are not in it.
+
+## Brand Commitments
+
+None recorded. The name shown is "Diego Losada".
+
+## Evidence on Hand
+
+- Resume PDF: `resume/resume.pdf`.
+- Project images: `assets/img/`.
+- Public project repositories linked from the portfolio.
+- No testimonials, press or logos. Do not invent any.
+
+## Product Principles
+
+1. Substance first: the record is the content, the design stays out of its way.
+2. One screen answers "who is this and at what level".
+3. Every claim on the site matches the resume PDF.
+4. Easy to maintain by hand.
+
+## Accessibility & Inclusion
+
+WCAG 2.2 AA: text contrast, visible keyboard focus, reduced-motion support, and a layout that works from 320 px wide.
