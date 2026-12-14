@@ -2,7 +2,7 @@
 
 <!-- impeccable:product-schema 1 -->
 
-Every fact below was inferred from the repository and the owner's request, not confirmed in an interview. Correct anything that is wrong.
+Most facts below were inferred from the repository and the owner's requests. The ones the owner has confirmed are marked. Correct anything that is wrong.
 
 ## Platform
 
@@ -32,6 +32,9 @@ Static HTML and CSS served by GitHub Pages from the root of the `master` branch.
 - Old URLs (`/resume/resume.html`, `/resume/portfolio.html`) redirect to the new ones.
 - Google Tag Manager (`GTM-TPCPSC2`) is on the three main pages.
 - No JavaScript is required to read any page.
+- Confirmed by the owner: the home page shows only the name, title, summary, the three actions and the portrait.
+- Confirmed by the owner: the resume's experience is a timeline on the left. Each entry shows dates, role and company, and unfolds on click to show the detail.
+- Confirmed by the owner: no phone number anywhere, and one contact email on every page.
 - The resume PDF is the source of truth for everything it covers. The web resume also keeps earlier roles, coursework and volunteering from the previous version of the site, word for word. Do not add claims that are in neither.
 
 ## Brand Commitments
