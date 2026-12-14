@@ -2,7 +2,7 @@
 
 The source of [dsjourney.github.io](https://dsjourney.github.io/): a short introduction, my resume with a PDF download, and a portfolio of selected projects.
 
-It is plain HTML and one CSS file. There is no build step, and the only JavaScript is the analytics snippet. GitHub Pages serves the `master` branch as it is.
+It is plain HTML and one CSS file. There is no build step. The only JavaScript is the analytics snippet and a few lines for the resume page (the "Expand all" button, and opening every role before printing). GitHub Pages serves the `master` branch as it is.
 
 ## Addresses
 
@@ -31,7 +31,8 @@ resume/portfolio.html   Redirect for the old address
 portfolio/index.html    Portfolio
 404.html                Page shown for a wrong address
 assets/css/site.css     The only stylesheet
-assets/fonts/           Besley and Libre Franklin, hosted here (see OFL.txt)
+assets/js/site.js       "Expand all" and print helper for the resume page
+assets/fonts/           Sofia Sans, hosted here (see OFL.txt)
 assets/img/             Photos, project images, icons, link-preview card
 favicon.svg             Browser tab icon
 robots.txt, sitemap.xml For search engines
@@ -62,25 +63,33 @@ People who download the file get it as `Diego-Losada-Cavestany-Resume.pdf`. That
 
 ### Add a role to the resume
 
-In `resume/index.html`, copy an existing block and change the text. A role looks like this:
+The experience section is a line of stops. Each role is one `<details class="stop">` block in `resume/index.html`: the closed row shows the dates, role and company, and clicking it unfolds the detail. Copy an existing block and change the text:
 
 ```html
-<article class="row entry">
-  <p class="when">Jan 2021 – Jun 2025</p>
-  <div class="what">
-    <h4>Job title</h4>
+<details class="stop" data-line="meta">
+  <summary>
+    <span class="stop__when">Jan 2021 – Jun 2025</span>
+    <span class="stop__what">
+      <span class="stop__role" role="heading" aria-level="3">Job title</span>
+      <span class="stop__org">Company <span class="stop__place">City, Country</span></span>
+    </span>
+  </summary>
+  <div class="stop__body">
     <ul class="lines">
       <li><strong>Short label:</strong> What you did and what came of it.</li>
     </ul>
   </div>
-</article>
+</details>
 ```
 
-`when` is the date in the left margin, `what` is everything to the right of the red rule. A new employer gets a `<div class="row row--org">` block above its roles; copy one from the page.
+- `data-line` sets the colour of the line beside the role: `meta` (blue), `jcep` (red), `beerket` (amber), `edu` (green). Leave it out for grey.
+- For a new employer with its own colour, add a colour under "Line colours" at the top of `assets/css/site.css` and one line next to the existing `.stop[data-line="…"]` rules.
+- Add the word `open` after the class (as on the first role) to show a role unfolded when the page loads.
+- Keep the newest role first.
 
 ### Add a project to the portfolio
 
-In `portfolio/index.html`, copy one `<article class="row work">` block inside the right section and change the link, image and text. Put the image in `assets/img/` and give the `<img>` its real `width` and `height`, plus an `alt` text that says what the picture shows. Add `work--feature` to the `class` for a project whose screenshot deserves the full width.
+In `portfolio/index.html`, copy one `<article class="work">` block inside the right section and change the link, image and text. Put the image in `assets/img/` and give the `<img>` its real `width` and `height`, plus an `alt` text that says what the picture shows. Add `work--feature` to the `class` for a project whose screenshot deserves the full width.
 
 The "Built with AI" section uses four labels per project: **Goal**, **AI in the product**, **AI in the build**, **Stack**. Keep each to what the project's own repository can back up.
 
@@ -90,7 +99,7 @@ The email, GitHub and LinkedIn links sit in the `<header>` and `<footer>` of the
 
 ### Change the look
 
-Colours, fonts and column widths are named values at the top of `assets/css/site.css` (section 2, "Tokens"). Read `DESIGN.md` first: it explains what each one is for and the few rules that hold the design together.
+Colours, type sizes and column widths are named values at the top of `assets/css/site.css` (section 2, "Tokens"). Read `DESIGN.md` first: it explains what each one is for and the few rules that hold the design together.
 
 ## Moving to a custom domain
 
@@ -108,9 +117,9 @@ The three main pages load Google Tag Manager (container `GTM-TPCPSC2`). Remove t
 
 ## Design and credits
 
-The design is an accounting ledger: pale green paper, blue-black ink, a red rule between the date margin and the entries. It was made with Claude Code and the [Impeccable](https://github.com/pbakaus/impeccable) design plugin. `PRODUCT.md` and `DESIGN.md` are the two files that plugin reads; keep them up to date and it can extend the site without drifting.
+The design is a transit line: a white page, black type, and a thick coloured line with a stop for every role, one colour per employer. It was made with Claude Code and the [Impeccable](https://github.com/pbakaus/impeccable) design plugin. `PRODUCT.md` and `DESIGN.md` are the two files that plugin reads; keep them up to date and it can extend the site without drifting.
 
-Fonts: [Besley](https://github.com/indestructible-type/Besley) and [Libre Franklin](https://github.com/googlefonts/Libre-Franklin), both under the SIL Open Font License (`assets/fonts/OFL.txt`).
+Font: [Sofia Sans](https://github.com/lettersoup/Sofia-Sans), under the SIL Open Font License (`assets/fonts/OFL.txt`).
 
 ## Note to self
 

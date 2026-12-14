@@ -1,12 +1,4 @@
-Fonts in this folder
-
-Besley (besley-latin.woff2, besley-latin-ext.woff2)
-Copyright 2020 The Besley Project Authors (https://github.com/indestructible-type/Besley)
-
-Libre Franklin (libre-franklin-latin.woff2, libre-franklin-latin-ext.woff2)
-Copyright 2020 The Libre Franklin Project Authors (https://github.com/googlefonts/Libre-Franklin)
-
-Both are variable fonts, subset to Latin, as served by Google Fonts.
+Copyright 2019 The Sofia Sans Project Authors (https://github.com/lettersoup/Sofia-Sans)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

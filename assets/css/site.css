@@ -1,1086 +1,402 @@
 /* ==========================================================================
-   Diego Losada — site stylesheet
-   One world: a columnar ledger sheet. See DESIGN.md for the reasoning.
+   Diego Losada Cavestany: site stylesheet ("The Line")
+   One file for every page. No build step: edit and reload.
 
-   Contents
    1. Fonts
-   2. Tokens (colours, type, spacing)
+   2. Tokens        <- colours, sizes and column widths live here
    3. Base
-   4. Sheet, head, foot
-   5. Rows (date margin + description)
-   6. Type inside rows
-   7. Controls
-   8. Home: opening and ledger of amounts
-   9. Resume
+   4. Head and foot
+   5. Buttons
+   6. Home
+   7. Page title and sections
+   8. The line      <- the resume timeline: stops that unfold
+   9. Plain rows    <- certifications, volunteering, skills, project lists
    10. Portfolio
-   11. Motion
-   12. Small screens
-   13. Print
+   11. Narrow screens
+   12. Motion and print
    ========================================================================== */
+
 
 /* 1. Fonts ---------------------------------------------------------------- */
 
 @font-face {
-  font-family: "Besley";
-  font-style: normal;
-  font-weight: 400 900;
-  font-display: swap;
-  src: url("../fonts/besley-latin.woff2") format("woff2");
+  font-family: "Sofia Sans";
+  src: url("/assets/fonts/sofia-sans-latin.woff2") format("woff2");
+  font-weight: 1 1000; font-style: normal; font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Besley";
-  font-style: normal;
-  font-weight: 400 900;
-  font-display: swap;
-  src: url("../fonts/besley-latin-ext.woff2") format("woff2");
+  font-family: "Sofia Sans";
+  src: url("/assets/fonts/sofia-sans-latin-ext.woff2") format("woff2");
+  font-weight: 1 1000; font-style: normal; font-display: swap;
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
-@font-face {
-  font-family: "Libre Franklin";
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url("../fonts/libre-franklin-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Libre Franklin";
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url("../fonts/libre-franklin-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
+
 
 /* 2. Tokens --------------------------------------------------------------- */
 
 :root {
-  /* Paper and ink */
-  --paper: #e3eddb;        /* eye-ease green ledger paper: the ground of every page */
-  --paper-bar: #d5e4cd;    /* green-bar shading on alternate table rows */
-  --paper-lift: #f4f8ef;   /* the mat around an attached picture */
-  --ink: #15223a;          /* blue-black writing ink */
-  --ink-soft: #3a4960;     /* the same ink, thinner: dates, places, notes */
-  --rule: #86aba6;         /* horizontal rules between entries */
-  --rule-faint: #b9d0c4;   /* horizontal rules between the lines of one entry */
-  --rule-red: #c7432e;     /* the vertical column rules */
-  --red-ink: #a52a18;      /* hover, focus and the current page. Never used for amounts. */
+  /* Ground and ink */
+  --paper: #ffffff;
+  --wash: #f0f3f7;        /* hover fill on outlined controls */
+  --ink: #12161c;
+  --ink-2: #48515f;       /* secondary text: places, hints */
+  --rule: #d5dae2;        /* hairline between entries */
 
-  /* Type */
-  --display: "Besley", "Rockwell", "Georgia", serif;
-  --text: "Libre Franklin", "Franklin Gothic Medium", "Helvetica Neue", Arial, sans-serif;
+  /* Line colours. One per employer; see section 8. */
+  --blue: #0b57d0;
+  --red: #d7372b;
+  --amber: #f0a400;
+  --green: #0e8a54;
+  --slate: #6f7a8a;
 
-  /* Columns */
-  --margin: 10.5rem;       /* the date margin */
-  --gutter: 2.75rem;       /* between the margin and the description; the red rule runs down its middle */
-  --amount: 8.5rem;        /* the amount column on the home page */
-  --measure: 38rem;        /* longest comfortable line of running text, about 72 characters */
+  /* Type sizes */
+  --fs-display: clamp(2.75rem, 1.45rem + 4.6vw, 5.25rem);  /* name on the home page */
+  --fs-title: clamp(2.75rem, 1.9rem + 3vw, 4.25rem);       /* "Resume", "Portfolio" */
+  --fs-subtitle: 1.5rem;
+  --fs-role: 1.4375rem;    /* role on a stop, project name */
+  --fs-lede: 1.1875rem;
+  --fs-body: 1.125rem;
+  --fs-small: 1rem;
 
-  color-scheme: light;
+  /* The line */
+  --rail: 0.75rem;         /* thickness of the coloured line */
+  --when: 10.75rem;        /* date column, left of the line */
+  --railcol: 3.75rem;      /* column the line runs in */
+  --markc: 2.05rem;        /* from the top of a stop to the centre of its roundel */
+
+  --measure: 72ch;
+  --radius: 0.375rem;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
+
 
 /* 3. Base ----------------------------------------------------------------- */
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-  scrollbar-color: var(--rule) var(--paper);
-}
-
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
 body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--text);
-  font-size: 1.0625rem;
-  line-height: 1.6;
-  font-kerning: normal;
+  margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+  font-family: "Sofia Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: var(--fs-body); line-height: 1.5;
+  color: var(--ink); background: var(--paper);
+  font-variant-numeric: lining-nums;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  caret-color: var(--red-ink);
-  accent-color: var(--ink);
 }
+main { flex: 1; }
+h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+button { font: inherit; color: inherit; }
 
-::selection {
-  background: var(--ink);
-  color: var(--paper);
-}
+a { color: inherit; text-decoration-thickness: 0.09em; text-underline-offset: 0.2em; }
+a:hover { text-decoration-color: var(--blue); text-decoration-thickness: 0.16em; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 3px; }
+::selection { background: var(--blue); color: #fff; }
 
-img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-}
+.wrap { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3rem); }
 
-h1,
-h2,
-h3,
-h4,
-p,
-ul,
-ol,
-figure {
-  margin: 0;
-}
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 10; padding: 0.6rem 1rem; background: var(--ink); color: #fff; border-radius: var(--radius); font-weight: 700; }
+.skip:focus { top: 1rem; }
 
-a {
-  color: inherit;
-  text-decoration-line: underline;
-  text-decoration-color: var(--rule-red);
-  text-decoration-thickness: 0.075em;
-  text-underline-offset: 0.2em;
-  transition: color 0.15s ease-out, text-decoration-color 0.15s ease-out;
-}
+.note { font-weight: 500; color: var(--ink-2); }
 
-a:hover {
-  color: var(--red-ink);
-  text-decoration-color: currentColor;
-}
 
-:focus-visible {
-  outline: 2px solid var(--red-ink);
-  outline-offset: 3px;
-}
+/* 4. Head and foot -------------------------------------------------------- */
 
-strong,
-b {
-  font-weight: 650;
-}
+.head { border-bottom: 2px solid var(--ink); }
+.head__in { display: flex; align-items: center; flex-wrap: wrap; column-gap: 2.25rem; row-gap: 0.25rem; min-height: 4.5rem; padding-block: 0.75rem; }
+.head__name { display: inline-flex; align-items: center; gap: 0.65rem; font-weight: 800; font-size: 1.3125rem; letter-spacing: -0.01em; text-decoration: none; }
+.head__name::before { content: ""; width: 1.15rem; height: 1.15rem; border-radius: 50%; border: 0.3rem solid var(--blue); }
+.head nav { margin-left: auto; }
+.head__nav { display: flex; gap: 1.75rem; font-weight: 700; }
+.head__nav a { display: block; padding-block: 0.3rem; border-bottom: 0.25rem solid transparent; text-decoration: none; }
+.head__nav a:hover { border-bottom-color: var(--rule); }
+.head__nav a[aria-current="page"] { border-bottom-color: var(--blue); }
+.head__contact { display: flex; gap: 1.25rem; font-size: var(--fs-small); color: var(--ink-2); }
+.head__contact a { text-decoration: none; }
+.head__contact a:hover { color: var(--ink); text-decoration: underline; }
 
-.skip {
-  position: absolute;
-  left: 0.75rem;
-  top: -4rem;
-  z-index: 10;
-  padding: 0.6rem 0.9rem;
-  background: var(--ink);
-  color: var(--paper);
-  text-decoration: none;
-}
+.foot { background: var(--ink); color: #fff; }
+.foot__in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1.5rem; }
+.foot__name { font-weight: 700; }
+.foot__links { display: flex; gap: 1.5rem; }
+.foot a:hover { text-decoration-color: #fff; }
+.foot :focus-visible { outline-color: #fff; }
 
-.skip:focus,
-.skip:hover {
-  top: 0.75rem;
-  color: var(--paper);
-}
 
-/* 4. Sheet, head, foot ---------------------------------------------------- */
-
-.sheet {
-  max-width: 68rem;
-  margin-inline: auto;
-  padding-inline: clamp(0.875rem, 4vw, 2.5rem);
-}
-
-/* The sheet head: name at left, the way through the site at right,
-   ruled off underneath with a double line. */
-.head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: 2rem;
-  row-gap: 0.25rem;
-  padding-top: 1.25rem;
-  padding-bottom: 0.9rem;
-  border-bottom: 4px double var(--ink);
-}
-
-.head__name {
-  margin-right: auto;
-  font-family: var(--display);
-  font-weight: 650;
-  font-size: 1.25rem;
-  letter-spacing: -0.01em;
-  text-decoration: none;
-}
-
-.head__nav,
-.head__contact {
-  display: flex;
-  column-gap: 1.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.head__nav a,
-.head__contact a {
-  text-decoration: none;
-}
-
-.head__nav a {
-  font-weight: 600;
-}
-
-.head__nav a:hover,
-.head__contact a:hover {
-  text-decoration-line: underline;
-}
-
-/* The page you are on is ruled off like a total. */
-.head__nav a[aria-current="page"] {
-  text-decoration-line: underline;
-  text-decoration-style: double;
-  text-decoration-color: var(--rule-red);
-  text-decoration-thickness: 0.06em;
-  text-underline-offset: 0.3em;
-}
-
-.head__contact {
-  padding-left: 1.5rem;
-  border-left: 1px solid var(--rule);
-  color: var(--ink-soft);
-  font-size: 0.9375rem;
-}
-
-/* The ruled body: the red double rule runs from the head to the foot. */
-.ruled {
-  position: relative;
-  padding-bottom: 4rem;
-}
-
-.ruled::before {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  top: 0;
-  bottom: 0;
-  left: calc(var(--margin) + var(--gutter) / 2 - 2px);
-  border-left: 4px double var(--rule-red);
-  pointer-events: none;
-}
-
-.foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem 2rem;
-  padding-top: 1.1rem;
-  padding-bottom: 2.5rem;
-  border-top: 4px double var(--ink);
-  color: var(--ink-soft);
-  font-size: 0.9375rem;
-}
-
-.foot__name {
-  font-family: var(--display);
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.foot__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.5rem;
-  padding: 0;
-  list-style: none;
-}
-
-/* 5. Rows ----------------------------------------------------------------- */
-
-/* Every line on the sheet is a row: a date (or label) in the margin,
-   the description beside it. */
-.row {
-  display: grid;
-  grid-template-columns: var(--margin) minmax(0, 1fr);
-  column-gap: var(--gutter);
-  padding-top: 1.35rem;
-  padding-bottom: 1.35rem;
-  border-bottom: 1px solid var(--rule);
-}
-
-.row > .when {
-  grid-column: 1;
-  padding-top: 0.2em;
-  color: var(--ink-soft);
-  font-family: var(--display);
-  font-weight: 500;
-  font-size: 0.9375rem;
-  line-height: 1.4;
-  text-align: right;
-  font-variant-numeric: tabular-nums lining-nums;
-}
-
-.row > .what {
-  grid-column: 2;
-  min-width: 0;
-}
-
-/* A row that opens a page */
-.row--title {
-  padding-top: 3.25rem;
-  padding-bottom: 1.75rem;
-  border-bottom-color: var(--ink);
-}
-
-.row--title .what {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1rem 2rem;
-}
-
-/* A row that opens a section */
-.row--section {
-  padding-top: 3.5rem;
-  padding-bottom: 0.8rem;
-  border-bottom-color: var(--ink);
-}
-
-/* A row that names an organisation above its roles */
-.row--org {
-  padding-bottom: 0.9rem;
-  border-bottom-color: var(--rule-faint);
-}
-
-/* 6. Type inside rows ----------------------------------------------------- */
-
-h1,
-h2 {
-  font-family: var(--display);
-  text-wrap: balance;
-}
-
-h1 {
-  font-weight: 650;
-  font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4rem);
-  line-height: 1.04;
-  letter-spacing: -0.022em;
-}
-
-h2 {
-  font-weight: 650;
-  font-size: 1.625rem;
-  line-height: 1.2;
-  letter-spacing: -0.012em;
-}
-
-h3 {
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: 1.25rem;
-  line-height: 1.3;
-  letter-spacing: -0.005em;
-  text-wrap: balance;
-}
-
-h4 {
-  font-family: var(--text);
-  font-weight: 650;
-  font-size: 1.0625rem;
-  line-height: 1.4;
-}
-
-.what > p,
-.what > ul,
-.prose > p {
-  max-width: var(--measure);
-}
-
-.what > p + p,
-.prose > p + p {
-  margin-top: 0.7rem;
-}
-
-.subtitle {
-  margin-top: 0.5rem;
-  color: var(--ink-soft);
-  font-family: var(--display);
-  font-weight: 500;
-  font-size: 1.25rem;
-}
-
-.place {
-  color: var(--ink-soft);
-  font-size: 0.9375rem;
-}
-
-.note {
-  color: var(--ink-soft);
-  font-family: var(--text);
-  font-weight: 400;
-  font-size: 0.9375rem;
-  letter-spacing: 0;
-  white-space: nowrap;
-}
-
-/* The lines of one entry: each achievement sits on its own ruled line. */
-.lines {
-  margin-top: 0.75rem;
-  padding: 0;
-  list-style: none;
-}
-
-.lines > li {
-  padding-top: 0.7rem;
-  padding-bottom: 0.7rem;
-  border-top: 1px solid var(--rule-faint);
-}
-
-.lines > li:last-child {
-  padding-bottom: 0;
-}
-
-/* A plain list */
-.plain {
-  padding-left: 1.1rem;
-}
-
-.plain > li {
-  padding-left: 0.2rem;
-}
-
-.plain > li + li {
-  margin-top: 0.3rem;
-}
-
-.plain > li::marker {
-  color: var(--rule-red);
-}
-
-/* Links that leave the site carry a small arrow. The label is always one or
-   two words, so it never wraps and the arrow cannot land on a line of its own. */
-.ext {
-  white-space: nowrap;
-}
-
-.ext::after {
-  content: "";
-  display: inline-block;
-  width: 0.62em;
-  height: 0.62em;
-  margin-left: 0.3em;
-  background: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='square'%3E%3Cpath d='M3 1.5h7.5V9M10.5 1.5 1.5 10.5'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='square'%3E%3Cpath d='M3 1.5h7.5V9M10.5 1.5 1.5 10.5'/%3E%3C/svg%3E") center / contain no-repeat;
-}
-
-/* 7. Controls ------------------------------------------------------------- */
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
+/* 5. Buttons: enamel plates ----------------------------------------------- */
 
 .btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0.55rem 1.15rem;
-  border: 1.5px solid var(--ink);
-  background: var(--ink);
-  color: var(--paper);
-  font-weight: 600;
-  font-size: 1rem;
-  line-height: 1.2;
-  text-decoration: none;
-  transition: background-color 0.15s ease-out, color 0.15s ease-out, border-color 0.15s ease-out;
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  padding: 0.7rem 1.2rem; border: 2px solid var(--ink); border-radius: var(--radius);
+  background: var(--ink); color: #fff;
+  font-weight: 700; font-size: 1.0625rem; line-height: 1.2; text-decoration: none;
+  transition: background-color 0.2s, border-color 0.2s;
 }
+.btn:hover { background: var(--blue); border-color: var(--blue); }
+.btn--quiet { background: var(--paper); color: var(--ink); }
+.btn--quiet:hover { background: var(--wash); border-color: var(--ink); }
+.btn__icon { width: 1rem; height: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
-.btn:hover {
-  border-color: var(--red-ink);
-  background: var(--red-ink);
-  color: var(--paper-lift);
-}
 
-.btn:active {
-  transform: translateY(1px);
-}
+/* 6. Home ----------------------------------------------------------------- */
 
-.btn--quiet {
-  background: transparent;
-  color: var(--ink);
-}
-
-.btn--quiet:hover {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--paper);
-}
-
-/* The down-arrow on a download */
-.btn__icon {
-  width: 1em;
-  height: 1em;
-  flex: none;
-}
-
-/* 8. Home ----------------------------------------------------------------- */
-
+.home, .home > .wrap { display: flex; }
 .opening {
-  padding-top: 2.25rem;
-  padding-bottom: 2rem;
-  border-bottom-color: var(--ink);
+  --railcol: 5rem;
+  position: relative; flex: 1;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(2rem, 5vw, 4.5rem); align-items: start;
+  padding: clamp(3rem, 7vh, 5rem) 0 clamp(4rem, 10vh, 7rem) var(--railcol);
 }
+/* the line itself, from the head rule down to the foot */
+.opening::before { content: ""; position: absolute; left: 0.75rem; top: 0; bottom: 0; width: var(--rail); background: var(--blue); transform-origin: top; }
+.opening h1 { position: relative; font-size: var(--fs-display); font-weight: 800; line-height: 0.98; letter-spacing: -0.025em; text-wrap: balance; }
+/* roundels on the line: a large one at the name, a small one at the buttons */
+.opening h1::before, .opening .actions::before { content: ""; position: absolute; border-radius: 50%; background: var(--paper); border: 0.4rem solid var(--ink); }
+.opening h1::before { width: 2.25rem; height: 2.25rem; left: calc(0.75rem + var(--rail) / 2 - 1.125rem - var(--railcol)); top: calc(0.49em - 1.125rem); }
+.opening .actions { position: relative; margin-top: 2.25rem; }
+.opening .actions::before { width: 1.5rem; height: 1.5rem; border-width: 0.3rem; left: calc(0.75rem + var(--rail) / 2 - 0.75rem - var(--railcol)); top: 0.875rem; }
+.subtitle { margin-top: 0.9rem; font-size: var(--fs-subtitle); font-weight: 700; line-height: 1.3; }
+.subtitle__place { display: block; margin-top: 0.15rem; font-size: 1.0625rem; font-weight: 500; color: var(--ink-2); }
+.lede { margin-top: 1.6rem; max-width: 62ch; font-size: var(--fs-lede); line-height: 1.55; }
+.portrait img { width: clamp(13rem, 24vw, 20rem); border-radius: var(--radius); }
 
-.opening .what {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(10rem, 19vw, 13.5rem);
-  column-gap: clamp(1.5rem, 3vw, 2.5rem);
-  align-items: start;
+
+/* 7. Page title and sections ---------------------------------------------- */
+
+.title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem 2rem; padding-block: 3.25rem 2.5rem; }
+.title h1 { font-size: var(--fs-title); font-weight: 800; line-height: 1; letter-spacing: -0.025em; }
+.title .subtitle { font-size: var(--fs-lede); font-weight: 600; }
+
+.sec { border-top: 2px solid var(--ink); padding-bottom: 3.5rem; }
+.sec__head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-bottom: 1.5rem; }
+/* section heading: a black sign plate hanging from the rule */
+.sec h2 { background: var(--ink); color: #fff; font-size: var(--fs-body); font-weight: 700; line-height: 1.2; padding: 0.5rem 0.9rem 0.55rem; border-radius: 0 0 var(--radius) var(--radius); }
+.sec__hint { color: var(--ink-2); font-size: var(--fs-small); }
+.toggle-all { margin-left: auto; padding: 0.3rem 0.8rem; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--paper); font-weight: 700; font-size: 0.9375rem; cursor: pointer; }
+.toggle-all:hover { background: var(--wash); }
+[hidden] { display: none !important; }
+
+.indent { margin-left: calc(var(--when) + var(--railcol)); max-width: var(--measure); }
+
+
+/* 8. The line -------------------------------------------------------------
+   Each role is a <details class="stop">. The closed row shows dates, role and
+   company; clicking it unfolds .stop__body. data-line picks the colour.      */
+
+.stop { position: relative; --line: var(--slate); }
+.stop[data-line="meta"] { --line: var(--blue); }
+.stop[data-line="jcep"] { --line: var(--red); }
+.stop[data-line="beerket"] { --line: var(--amber); }
+.stop[data-line="edu"] { --line: var(--green); }
+
+/* the coloured rail beside this stop */
+.stop::before {
+  content: ""; position: absolute; top: 0; bottom: 0;
+  left: calc(var(--when) + (var(--railcol) - var(--rail)) / 2); width: var(--rail);
+  background: var(--line);
 }
-
-.opening .subtitle {
-  margin-top: 0.7rem;
-  font-size: clamp(1.25rem, 1rem + 0.9vw, 1.625rem);
-  line-height: 1.25;
+.line > .stop:first-child::before { top: var(--markc); }
+.line > .stop:last-child::before { bottom: auto; height: var(--markc); }
+/* a transfer: thin dotted rail, small roundel, does not unfold */
+.stop--transfer::before {
+  left: calc(var(--when) + (var(--railcol) - 0.25rem) / 2); width: 0;
+  background: none; border-left: 0.25rem dotted var(--ink);
 }
+/* hairline between stops */
+.stop::after { content: ""; position: absolute; top: 0; right: 0; left: calc(var(--when) + var(--railcol)); height: 1px; background: var(--rule); }
+.line > .stop:first-child::after { display: none; }
 
-.lede {
-  max-width: 35rem;
-  margin-top: 1.25rem;
-}
-
-.opening .actions {
-  margin-top: 1.5rem;
-}
-
-/* The photograph: an ink border and a mat, square to the columns. */
-.portrait {
-  margin-top: 0.4rem;
-  padding: 0.4rem;
-  border: 1px solid var(--ink);
-  background: var(--paper-lift);
-}
-
-.portrait img {
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-}
-
-/* The ledger of amounts */
-.book {
-  width: 100%;
-  border-collapse: collapse;
-  table-layout: fixed;
-  font-variant-numeric: tabular-nums lining-nums;
-}
-
-.book caption {
-  padding: 2rem 0 0.65rem calc(var(--margin) + var(--gutter));
-  border-bottom: 1px solid var(--ink);
-  font-family: var(--display);
-  font-weight: 650;
-  font-size: 1.625rem;
-  line-height: 1.2;
-  letter-spacing: -0.012em;
-  text-align: left;
-}
-
-.book col.c-when {
-  width: calc(var(--margin) + var(--gutter) / 2);
-}
-
-.book col.c-amount {
-  width: var(--amount);
-}
-
-.book th,
-.book td {
-  padding: 0.95rem 0;
-  vertical-align: baseline;
-  text-align: left;
-  font-weight: 400;
-}
-
-.book thead th {
-  padding-top: 0.5rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--rule);
-  color: var(--ink-soft);
-  font-size: 0.75rem;
-  font-weight: 650;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
-
-.book tbody tr {
-  border-bottom: 1px solid var(--rule);
-}
-
-.book tbody tr:nth-child(odd) {
-  background: var(--paper-bar);
-}
-
-.book .when {
-  padding-right: calc(var(--gutter) / 2);
-  color: var(--ink-soft);
-  font-family: var(--display);
-  font-weight: 500;
-  font-size: 0.9375rem;
-  text-align: right;
-}
-
-.book thead .when {
-  font-family: var(--text);
-  font-weight: 650;
-  font-size: 0.75rem;
-}
-
-.book .desc {
-  padding-left: calc(var(--gutter) / 2);
-  padding-right: 1.5rem;
-}
-
-.book .desc strong {
-  display: block;
-}
-
-.book .desc span {
-  color: var(--ink-soft);
-  font-size: 0.9375rem;
-}
-
-.book .amount {
+.stop > summary, .stop__row {
   position: relative;
-  padding-right: 1.6rem;
-  border-left: 4px double var(--rule-red);
-  font-family: var(--display);
-  font-weight: 500;
-  font-size: 1.25rem;
-  text-align: right;
-  white-space: nowrap;
+  display: grid; grid-template-columns: var(--when) var(--railcol) minmax(0, 1fr) 2.75rem; align-items: start;
+  padding-block: 1.15rem;
 }
+.stop > summary { list-style: none; cursor: pointer; border-radius: var(--radius); }
+.stop > summary::-webkit-details-marker { display: none; }
+.stop__when { grid-column: 1; grid-row: 1; text-align: right; padding: 0.3rem 0.35rem 0 0; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stop__what { grid-column: 3; grid-row: 1; }
 
-.book thead .amount {
-  font-family: var(--text);
-  font-weight: 650;
-  font-size: 0.75rem;
+/* the roundel */
+.stop > summary::before, .stop__row::before {
+  content: ""; grid-column: 2; grid-row: 1; position: relative; z-index: 1; justify-self: center; margin-top: 0.15rem;
+  width: 1.5rem; height: 1.5rem; border-radius: 50%;
+  background: var(--paper); border: 0.3rem solid var(--ink);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), background-color 0.2s;
 }
+.stop--transfer .stop__row::before { width: 1rem; height: 1rem; margin-top: 0.4rem; border-width: 0.2rem; }
+.stop > summary:hover::before { transform: scale(1.18); }
+.stop[open] > summary::before { background: var(--ink); box-shadow: inset 0 0 0 0.2rem var(--paper); }
 
-.book tfoot th,
-.book tfoot td {
-  padding-top: 1.2rem;
-  padding-bottom: 1.4rem;
-  border-top: 1.5px solid var(--ink);
+.stop__role { display: block; font-size: var(--fs-role); font-weight: 750; line-height: 1.2; letter-spacing: -0.008em; text-wrap: balance; }
+.stop--transfer .stop__role { font-size: var(--fs-body); font-weight: 700; }
+.stop__org { display: block; margin-top: 0.2rem; font-weight: 500; }
+.stop__place { color: var(--ink-2); }
+.stop__place::before { content: "· "; }
+.stop > summary:hover .stop__role { text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 0.14em; text-underline-offset: 0.2em; }
+
+/* the chevron */
+.stop > summary::after {
+  content: ""; grid-column: 4; grid-row: 1; justify-self: end; margin-top: 0.1rem; width: 2rem; height: 2rem;
+  background: var(--ink);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 13l7 7 7-7'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 13l7 7 7-7'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform 0.35s var(--ease);
 }
+.stop[open] > summary::after { transform: rotate(180deg); }
 
-.book tfoot th {
-  font-weight: 650;
-}
+.stop__body { padding: 0.1rem 2.75rem 1.9rem calc(var(--when) + var(--railcol)); max-width: calc(var(--when) + var(--railcol) + var(--measure)); }
+.lines li { position: relative; padding-left: 1.2rem; }
+.lines li + li { margin-top: 0.7rem; }
+.lines li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 0.5rem; height: 0.2rem; background: var(--line); }
+.lines strong { font-weight: 750; }
+.dated li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); }
+.dated li + li { margin-top: 0.4rem; }
+.dated span { font-weight: 600; font-variant-numeric: tabular-nums; }
 
-.book tfoot .amount {
-  font-weight: 700;
-  font-size: 1.75rem;
-}
 
-/* The total is ruled off with a double line, the bookkeeper's full stop. */
-.total {
-  position: relative;
-  display: inline-block;
-  padding-bottom: 0.3rem;
-}
+/* 9. Plain rows ----------------------------------------------------------- */
 
-.total::after {
-  content: "";
-  position: absolute;
-  inset: auto -0.35rem 0 -0.35rem;
-  height: 5px;
-  border-block: 1.5px solid var(--ink);
-  transform-origin: left center;
-}
+.pairs > div { display: grid; grid-template-columns: calc(var(--when) + var(--railcol)) minmax(0, 1fr); padding: 0.85rem 0; }
+.pairs > div + div { border-top: 1px solid var(--rule); }
+.pairs > div:first-child { padding-top: 0; }
+.pairs dt { font-weight: 700; padding-right: 1.5rem; line-height: 1.3; padding-top: 0.1rem; }
+.pairs dd { max-width: var(--measure); }
+.plain li + li { margin-top: 0.3rem; }
 
-/* A sign that hangs outside the column so the figures stay aligned */
-.hang {
-  position: absolute;
-  left: 100%;
-}
+.item { display: grid; grid-template-columns: var(--when) var(--railcol) minmax(0, 1fr); padding: 0.85rem 0; }
+.item + .item { border-top: 1px solid var(--rule); }
+.item:first-child { padding-top: 0; }
+.item__when { text-align: right; padding-right: 0.35rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.item__what { grid-column: 3; max-width: var(--measure); }
+.item h3 { font-size: var(--fs-role); font-weight: 750; line-height: 1.3; letter-spacing: -0.008em; }
+.item__org { font-weight: 500; }
+.item__org + p { margin-top: 0.45rem; }
 
-/* The last line of a page: where the account continues */
-.onward {
-  align-items: baseline;
-  padding-top: 2.25rem;
-  padding-bottom: 2.25rem;
-  border-bottom: 0;
-}
 
-.onward__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 2.5rem;
-  padding: 0;
-  list-style: none;
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.125rem);
-  letter-spacing: -0.015em;
-  line-height: 1.2;
-}
+/* 10. Portfolio -----------------------------------------------------------
+   Each project is an <article class="work"> on a line. The section's
+   data-line picks the colour.                                               */
 
-/* 9. Resume --------------------------------------------------------------- */
-
-.entry h4 + .lines {
-  margin-top: 0.6rem;
-}
-
-.entry .place {
-  margin-top: 0.15rem;
-}
-
-.entry .what > p:not(.place) {
-  margin-top: 0.5rem;
-}
-
-.entry .what > h3 + p:not(.place),
-.entry .what > h4 + p:not(.place) {
-  margin-top: 0.45rem;
-}
-
-.label {
-  font-family: var(--text);
-  font-weight: 650;
-  font-size: 0.9375rem;
-  color: var(--ink);
-}
-
-/* 10. Portfolio ----------------------------------------------------------- */
-
-.work .what {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  column-gap: clamp(1.5rem, 3vw, 2.5rem);
-  align-items: start;
-}
+.works { --when: 0rem; --line: var(--slate); }
+.works[data-line="ai"] { --line: var(--blue); }
+.works[data-line="ds"] { --line: var(--green); }
+.works[data-line="pm"] { --line: var(--red); }
 
 .work {
-  padding-top: 2rem;
-  padding-bottom: 2rem;
+  position: relative;
+  display: grid; grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); column-gap: 2.25rem; row-gap: 1.25rem; align-items: start;
+  padding: 2rem 0 2.25rem var(--railcol);
+  background: linear-gradient(var(--rule), var(--rule)) no-repeat var(--railcol) 0 / 100% 1px;
 }
-
-.work h3 {
-  margin-bottom: 0.7rem;
+.works > .work:first-child { background: none; padding-top: 0.5rem; --markc: 1.4rem; }
+.work::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc((var(--railcol) - var(--rail)) / 2); width: var(--rail); background: var(--line); }
+.works > .work:first-child::before { top: var(--markc); }
+.works > .work:last-child::before { bottom: auto; height: calc(var(--markc) + 0.85rem); }
+.works > .work:only-child::before { display: none; }
+.work::after {
+  content: ""; position: absolute; left: calc(var(--railcol) / 2 - 0.75rem); top: calc(var(--markc) + 0.1rem);
+  width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--paper); border: 0.3rem solid var(--ink);
 }
+.works > .work:first-child::after { top: calc(var(--markc) - 0.75rem); }
 
-.work h3 a {
-  text-decoration-thickness: 0.06em;
-}
+.work--feature { grid-template-columns: minmax(0, 1fr); }
+.work--feature .exhibit { max-width: 54rem; }
+.exhibit img { width: 100%; border: 1px solid var(--rule); border-radius: var(--radius); }
+.exhibit picture { display: block; }
+.exhibit--mark img { width: 8rem; border: 0; }
+.work h3 { font-size: var(--fs-role); font-weight: 750; line-height: 1.2; letter-spacing: -0.008em; }
+.work h3 a { text-decoration-color: var(--line); text-decoration-thickness: 0.12em; }
+.work__text { max-width: var(--measure); }
+.work__text p { margin-top: 0.65rem; }
+.work__text b { font-weight: 700; }
+.work__where { font-weight: 700; }
 
-.work p + p {
-  margin-top: 0.6rem;
-}
 
-.exhibit {
-  padding: 0.4rem;
-  border: 1px solid var(--ink);
-  background: var(--paper-lift);
-}
-
-.exhibit picture {
-  display: block;
-}
-
-/* Multiply lets the white of a chart or screenshot take the tone of the mat. */
-.exhibit img {
-  width: 100%;
-  max-height: 24rem;
-  object-fit: contain;
-  mix-blend-mode: multiply;
-}
-
-/* A featured entry: the picture runs the full width, the words sit under it. */
-.work--feature .what {
-  grid-template-columns: minmax(0, 1fr);
-  row-gap: 1.5rem;
-}
-
-.work--feature .exhibit img {
-  max-height: none;
-}
-
-.work--feature p {
-  max-width: var(--measure);
-}
-
-.exhibit--mark img {
-  max-height: 13rem;
-  padding: 1.25rem;
-}
-
-/* 11. Motion -------------------------------------------------------------- */
-
-/* One authored moment, on the home page only: the sheet is ruled, then written on.
-   Everything is visible without it. */
-@media (prefers-reduced-motion: no-preference) {
-  .home .head {
-    animation: rule-across 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-
-  .home .ruled::before {
-    transform-origin: top;
-    animation: rule-down 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
-  }
-
-  .home .opening .when,
-  .home .opening h1,
-  .home .opening .subtitle,
-  .home .opening .lede,
-  .home .opening .actions,
-  .home .opening .portrait {
-    animation: write 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
-  }
-
-  .home .opening .portrait {
-    animation-delay: 0.5s;
-  }
-
-  .home .total::after {
-    animation: rule-total 0.6s cubic-bezier(0.16, 1, 0.3, 1) 1.2s both;
-  }
-
-  @keyframes rule-across {
-    from {
-      border-bottom-color: transparent;
-      clip-path: inset(0 100% 0 0);
-    }
-    to {
-      clip-path: inset(0 0 0 0);
-    }
-  }
-
-  @keyframes rule-down {
-    from {
-      transform: scaleY(0);
-    }
-  }
-
-  @keyframes write {
-    from {
-      opacity: 0;
-      filter: blur(3px);
-      translate: 0 0.4rem;
-    }
-  }
-
-  @keyframes rule-total {
-    from {
-      transform: scaleX(0);
-    }
-  }
-}
-
-/* 12. Small screens ------------------------------------------------------- */
+/* 11. Narrow screens ------------------------------------------------------ */
 
 @media (max-width: 54rem) {
-  /* Contact drops to its own line under the name. */
-  .head__contact {
-    flex-basis: 100%;
-    padding-left: 0;
-    border-left: 0;
-  }
-
-  .opening .what {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .portrait {
-    grid-row: 1;
-    width: 9.5rem;
-    margin: 0.5rem 0 1.75rem;
-  }
-
-  .work .what {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 1.25rem;
-  }
+  .head__contact { width: 100%; padding-bottom: 0.25rem; }
+  .portrait img { width: 11rem; }
+  .work { grid-template-columns: minmax(0, 1fr); }
+  .exhibit { max-width: 26rem; }
 }
 
-@media (max-width: 44rem) {
-  :root {
-    --margin: 0rem;
-    --gutter: 1.75rem;
-    --amount: 6rem;
-  }
+@media (max-width: 46rem) {
+  :root { --when: 0rem; --railcol: 2.5rem; --rail: 0.625rem; --markc: 1.95rem; --fs-body: 1.0625rem; --fs-lede: 1.0625rem; --fs-subtitle: 1.3125rem; --fs-role: 1.1875rem; }
 
-  /* The date margin folds away: the date sits above its entry,
-     and the red rule becomes the margin line of a notebook page. */
-  .row {
-    display: block;
-    padding-left: var(--gutter);
-  }
+  .opening { --railcol: 2.75rem; grid-template-columns: minmax(0, 1fr); padding-top: 2.25rem; padding-bottom: 3.5rem; }
+  .opening::before { left: 0.25rem; }
+  .opening h1::before { left: calc(0.25rem + var(--rail) / 2 - 0.9rem - var(--railcol)); width: 1.8rem; height: 1.8rem; border-width: 0.34rem; top: calc(0.49em - 0.9rem); }
+  .opening .actions::before { left: calc(0.25rem + var(--rail) / 2 - 0.65rem - var(--railcol)); width: 1.3rem; height: 1.3rem; }
+  .portrait { order: -1; margin-bottom: 1.5rem; }
+  .portrait img { width: 8.5rem; }
+  /* on a phone the buttons come before the summary, so they are on the first screen */
+  .opening__text { display: flex; flex-direction: column; }
+  .opening .actions { order: 1; margin-top: 1.5rem; }
+  .opening .lede { order: 2; margin-top: 1.75rem; }
+  .title { padding-block: 2.25rem 1.75rem; }
 
-  .row > .when {
-    padding-top: 0;
-    margin-bottom: 0.3rem;
-    text-align: left;
-  }
+  .indent { margin-left: 0; }
+  .pairs > div { grid-template-columns: minmax(0, 1fr); }
+  .pairs dt { margin-bottom: 0.2rem; }
+  .item { grid-template-columns: minmax(0, 1fr); }
+  .item__when { text-align: left; }
+  .item__when:empty { display: none; }
+  .item__what { grid-column: 1; }
 
-  .row > .when:empty {
-    display: none;
-  }
+  /* the line moves to the left edge; dates sit above the role */
+  .stop > summary, .stop__row { grid-template-columns: var(--railcol) minmax(0, 1fr) 2.25rem; padding-block: 1rem; }
+  .stop__when { grid-column: 2; grid-row: 1; text-align: left; padding: 0.25rem 0 0.15rem; font-size: 0.9375rem; white-space: normal; }
+  .stop__what { grid-column: 2; grid-row: 2; }
+  .stop > summary::before, .stop__row::before { grid-column: 1; grid-row: 1 / span 2; justify-self: start; margin-top: 0.2rem; }
+  .stop--transfer .stop__row::before { margin-left: 0.25rem; }
+  .stop > summary::after { grid-column: 3; grid-row: 1 / span 2; margin-top: 1.2rem; width: 1.75rem; height: 1.75rem; }
+  .stop::before { left: calc(0.75rem - var(--rail) / 2); }
+  .stop--transfer::before { left: 0.625rem; }
+  .stop::after { left: var(--railcol); }
+  .stop__place { display: block; }
+  .stop__place::before { content: none; }
+  .stop__body { padding: 0 0 1.5rem var(--railcol); }
 
-  .row--title {
-    padding-top: 2.25rem;
-    padding-bottom: 1.25rem;
-  }
-
-  .row--section {
-    padding-top: 2.5rem;
-  }
-
-  /* A margin label never sits above a page heading: it follows it instead. */
-  .row--title,
-  .opening {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .row--title > .when,
-  .opening > .when {
-    margin: 0.5rem 0 0;
-  }
-
-  .row--title > .when {
-    order: 1;
-  }
-
-  /* Home: photograph, name, title, place, summary, actions. */
-  .opening {
-    padding-top: 1.75rem;
-    padding-bottom: 2.25rem;
-  }
-
-  .opening .what,
-  .opening .what > div {
-    display: contents;
-  }
-
-  .opening .portrait {
-    order: 1;
-    margin: 0 0 1.5rem;
-  }
-
-  .opening h1 {
-    order: 2;
-  }
-
-  .opening .subtitle {
-    order: 3;
-  }
-
-  .opening > .when {
-    order: 4;
-  }
-
-  .opening .lede {
-    order: 5;
-  }
-
-  .opening .actions {
-    order: 6;
-  }
-
-  .head {
-    padding-top: 1rem;
-  }
-
-  .head__nav {
-    column-gap: 1.1rem;
-  }
-
-  /* The table becomes stacked entries; roles in the markup keep it a table for screen readers. */
-  .book,
-  .book tbody,
-  .book tfoot {
-    display: block;
-  }
-
-  .book colgroup,
-  .book thead {
-    display: none;
-  }
-
-  .book caption {
-    display: block;
-    padding: 2.5rem 0 0.8rem var(--gutter);
-  }
-
-  .book tr {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 1rem;
-    padding: 0.9rem 0 0.9rem var(--gutter);
-  }
-
-  .book th,
-  .book td {
-    padding: 0;
-    border: 0;
-  }
-
-  .book .when {
-    grid-column: 1 / -1;
-    margin-bottom: 0.2rem;
-    padding-right: 0;
-    text-align: left;
-  }
-
-  .book .when:empty {
-    display: none;
-  }
-
-  .book .desc {
-    padding: 0;
-  }
-
-  .book .amount {
-    padding-right: 1.1rem;
-    border-left: 0;
-  }
-
-  .book tfoot tr {
-    border-top: 1.5px solid var(--ink);
-  }
-
-  .book tfoot th,
-  .book tfoot td {
-    padding: 0;
-    border-top: 0;
-  }
-
+  .work { padding-left: var(--railcol); }
+  .work::before { left: calc(0.75rem - var(--rail) / 2); }
+  .work::after { left: 0; }
 }
 
-/* 13. Print --------------------------------------------------------------- */
+
+/* 12. Motion and print ---------------------------------------------------- */
+
+/* the unfold: the stop opens in place while the line keeps running */
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+  .stop::details-content { block-size: 0; overflow-y: clip; opacity: 0; transition: block-size 0.45s var(--ease), opacity 0.3s ease, content-visibility 0.45s allow-discrete; }
+  .stop[open]::details-content { block-size: auto; opacity: 1; }
+}
+
+/* home: the line draws down from the head, then the roundels land */
+@media (prefers-reduced-motion: no-preference) {
+  .opening::before { animation: draw 0.9s var(--ease) both; }
+  .opening h1::before { animation: land 0.5s var(--ease) 0.25s both; }
+  .opening .actions::before { animation: land 0.5s var(--ease) 0.55s both; }
+}
+@keyframes draw { from { transform: scaleY(0); } }
+@keyframes land { from { transform: scale(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
 
 @media print {
-  :root {
-    --paper: #fff;
-    --paper-bar: #f1f1f1;
-    --paper-lift: #fff;
-  }
-
-  body {
-    font-size: 10.5pt;
-  }
-
-  .head__nav,
-  .head__contact,
-  .actions,
-  .skip {
-    display: none;
-  }
-
-  .row {
-    break-inside: avoid;
-  }
-
-  .row--section,
-  .row--org {
-    break-after: avoid;
-  }
-
-  a {
-    text-decoration: none;
-  }
+  :root { --fs-body: 11pt; --fs-lede: 11pt; --fs-role: 13pt; }
+  body { display: block; }
+  .skip, .head nav, .head__contact, .actions, .toggle-all, .sec__hint, .foot, .stop > summary::after { display: none; }
+  .head { border-bottom-width: 1px; }
+  .title { padding-block: 1rem; }
+  .sec { padding-bottom: 1.25rem; break-inside: auto; }
+  .stop > summary, .item, .pairs > div, .work { break-inside: avoid; }
+  .stop::details-content { content-visibility: visible; block-size: auto; opacity: 1; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
