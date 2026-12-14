@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 </head>
 <body>
@@ -22,24 +23,26 @@
         <li><a href="/portfolio/">Portfolio</a></li>
       </ul>
     </nav>
+    <ul class="head__contact" aria-label="Contact">
+      <li><a href="mailto:diegolcavestany@gmail.com">Email</a></li>
+      <li><a href="https://github.com/DSJourney" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/diego-losada-cavestany/" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
   </div>
 </header>
 
-<main id="main">
+<main id="main" class="home">
   <div class="wrap">
-    <div class="title">
-      <div>
+    <section class="opening opening--end">
+      <div class="opening__text">
         <h1>No stop here</h1>
         <p class="subtitle">The page you asked for is not on this line. It may have moved.</p>
+        <p class="actions">
+          <a class="btn" href="/">Home</a>
+          <a class="btn btn--quiet" href="/resume/">Resume</a>
+          <a class="btn btn--quiet" href="/portfolio/">Portfolio</a>
+        </p>
       </div>
-    </div>
-    <section class="sec" aria-labelledby="try">
-      <div class="sec__head"><h2 id="try">Try instead</h2></div>
-      <p class="actions">
-        <a class="btn" href="/">Home</a>
-        <a class="btn btn--quiet" href="/resume/">Resume</a>
-        <a class="btn btn--quiet" href="/portfolio/">Portfolio</a>
-      </p>
     </section>
   </div>
 </main>
@@ -47,7 +50,13 @@
 <footer class="foot">
   <div class="wrap foot__in">
     <p class="foot__name">Diego Losada Cavestany</p>
+    <ul class="foot__links">
+      <li><a href="mailto:diegolcavestany@gmail.com">Email</a></li>
+      <li><a href="https://github.com/DSJourney" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/diego-losada-cavestany/" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
   </div>
 </footer>
+
 </body>
 </html>

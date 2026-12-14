@@ -84,12 +84,12 @@ The experience section is a line of stops. Each role is one `<details class="sto
 
 - `data-line` sets the colour of the line beside the role: `meta` (blue), `jcep` (red), `beerket` (amber), `edu` (green). Leave it out for grey.
 - For a new employer with its own colour, add a colour under "Line colours" at the top of `assets/css/site.css` and one line next to the existing `.stop[data-line="…"]` rules.
-- Add the word `open` after the class (as on the first role) to show a role unfolded when the page loads.
+- Add `data-open-wide` after the class (as on the first role) to show a role unfolded when the page loads on a wide screen. On a phone every role starts closed, so the whole line of roles shows first.
 - Keep the newest role first.
 
 ### Add a project to the portfolio
 
-In `portfolio/index.html`, copy one `<article class="work">` block inside the right section and change the link, image and text. Put the image in `assets/img/` and give the `<img>` its real `width` and `height`, plus an `alt` text that says what the picture shows. Add `work--feature` to the `class` for a project whose screenshot deserves the full width.
+In `portfolio/index.html`, copy one `<article class="work">` block inside the right section and change the link, image and text. Put the image in `assets/img/` and give the `<img>` its real `width` and `height`, plus an `alt` text that says what the picture shows. For a project with an icon instead of a picture, use `<figure class="exhibit exhibit--mark">`, as Messor does.
 
 The "Built with AI" section uses four labels per project: **Goal**, **AI in the product**, **AI in the build**, **Stack**. Keep each to what the project's own repository can back up.
 

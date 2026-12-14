@@ -43,12 +43,17 @@
   --ink-2: #48515f;       /* secondary text: places, hints */
   --rule: #d5dae2;        /* hairline between entries */
 
-  /* Line colours. One per employer; see section 8. */
+  /* Line colours on the resume. One per employer; see section 8. */
   --blue: #0b57d0;
   --red: #d7372b;
   --amber: #f0a400;
   --green: #0e8a54;
   --slate: #6f7a8a;
+  /* Line colours on the portfolio. One per kind of work, in colours no
+     employer uses; see section 10. */
+  --violet: #6f3cc4;
+  --teal: #00869b;
+  --pink: #d0277f;
 
   /* Type sizes */
   --fs-display: clamp(2.75rem, 1.45rem + 4.6vw, 5.25rem);  /* name on the home page */
@@ -110,7 +115,7 @@ a:hover { text-decoration-color: var(--blue); text-decoration-thickness: 0.16em;
 .head__name::before { content: ""; width: 1.15rem; height: 1.15rem; border-radius: 50%; border: 0.3rem solid var(--blue); }
 .head nav { margin-left: auto; }
 .head__nav { display: flex; gap: 1.75rem; font-weight: 700; }
-.head__nav a { display: block; padding-block: 0.3rem; border-bottom: 0.25rem solid transparent; text-decoration: none; }
+.head__nav a { display: block; padding-block: 0.55rem 0.3rem; border-bottom: 0.25rem solid transparent; text-decoration: none; }
 .head__nav a:hover { border-bottom-color: var(--rule); }
 .head__nav a[aria-current="page"] { border-bottom-color: var(--blue); }
 .head__contact { display: flex; gap: 1.25rem; font-size: var(--fs-small); color: var(--ink-2); }
@@ -145,10 +150,10 @@ a:hover { text-decoration-color: var(--blue); text-decoration-thickness: 0.16em;
 
 .home, .home > .wrap { display: flex; }
 .opening {
-  --railcol: 5rem;
+  --railcol: 5rem; --top: clamp(3rem, 7vh, 5rem);
   position: relative; flex: 1;
   display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(2rem, 5vw, 4.5rem); align-items: start;
-  padding: clamp(3rem, 7vh, 5rem) 0 clamp(4rem, 10vh, 7rem) var(--railcol);
+  padding: var(--top) 0 clamp(4rem, 10vh, 7rem) var(--railcol);
 }
 /* the line itself, from the head rule down to the foot */
 .opening::before { content: ""; position: absolute; left: 0.75rem; top: 0; bottom: 0; width: var(--rail); background: var(--blue); transform-origin: top; }
@@ -162,6 +167,11 @@ a:hover { text-decoration-color: var(--blue); text-decoration-thickness: 0.16em;
 .subtitle__place { display: block; margin-top: 0.15rem; font-size: 1.0625rem; font-weight: 500; color: var(--ink-2); }
 .lede { margin-top: 1.6rem; max-width: 62ch; font-size: var(--fs-lede); line-height: 1.55; }
 .portrait img { width: clamp(13rem, 24vw, 20rem); border-radius: var(--radius); }
+
+/* "Page not found": the line stops at the heading, with a bar across its end */
+.opening--end::before { bottom: auto; height: calc(var(--top) + var(--fs-display) * 0.49); }
+.opening--end h1::before { width: 2.75rem; height: 0.75rem; border: 0; border-radius: 0; background: var(--ink); left: calc(0.75rem + var(--rail) / 2 - 1.375rem - var(--railcol)); top: calc(0.49em - 0.375rem); }
+.opening--end .actions::before { content: none; }
 
 
 /* 7. Page title and sections ---------------------------------------------- */
@@ -280,14 +290,14 @@ a:hover { text-decoration-color: var(--blue); text-decoration-thickness: 0.16em;
    Each project is an <article class="work"> on a line. The section's
    data-line picks the colour.                                               */
 
-.works { --when: 0rem; --line: var(--slate); }
-.works[data-line="ai"] { --line: var(--blue); }
-.works[data-line="ds"] { --line: var(--green); }
-.works[data-line="pm"] { --line: var(--red); }
+.works { --when: 0rem; --line: var(--slate); --exhibit: 19rem; }   /* --exhibit: width of the picture column */
+.works[data-line="ai"] { --line: var(--violet); --exhibit: 23rem; }
+.works[data-line="ds"] { --line: var(--teal); }
+.works[data-line="pm"] { --line: var(--pink); }
 
 .work {
   position: relative;
-  display: grid; grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); column-gap: 2.25rem; row-gap: 1.25rem; align-items: start;
+  display: grid; grid-template-columns: minmax(0, var(--exhibit)) minmax(0, 1fr); column-gap: 2.25rem; row-gap: 1.25rem; align-items: start;
   padding: 2rem 0 2.25rem var(--railcol);
   background: linear-gradient(var(--rule), var(--rule)) no-repeat var(--railcol) 0 / 100% 1px;
 }
@@ -302,10 +312,9 @@ a:hover { text-decoration-color: var(--blue); text-decoration-thickness: 0.16em;
 }
 .works > .work:first-child::after { top: calc(var(--markc) - 0.75rem); }
 
-.work--feature { grid-template-columns: minmax(0, 1fr); }
-.work--feature .exhibit { max-width: 54rem; }
 .exhibit img { width: 100%; border: 1px solid var(--rule); border-radius: var(--radius); }
-.exhibit picture { display: block; }
+/* an app icon instead of a picture: shown at its own size on a tinted panel */
+.exhibit--mark { display: grid; place-items: center; aspect-ratio: 16 / 9; background: var(--wash); border-radius: var(--radius); }
 .exhibit--mark img { width: 8rem; border: 0; }
 .work h3 { font-size: var(--fs-role); font-weight: 750; line-height: 1.2; letter-spacing: -0.008em; }
 .work h3 a { text-decoration-color: var(--line); text-decoration-thickness: 0.12em; }
@@ -327,16 +336,13 @@ a:hover { text-decoration-color: var(--blue); text-decoration-thickness: 0.16em;
 @media (max-width: 46rem) {
   :root { --when: 0rem; --railcol: 2.5rem; --rail: 0.625rem; --markc: 1.95rem; --fs-body: 1.0625rem; --fs-lede: 1.0625rem; --fs-subtitle: 1.3125rem; --fs-role: 1.1875rem; }
 
-  .opening { --railcol: 2.75rem; grid-template-columns: minmax(0, 1fr); padding-top: 2.25rem; padding-bottom: 3.5rem; }
+  .opening { --railcol: 2.75rem; --top: 2.25rem; grid-template-columns: minmax(0, 1fr); padding-bottom: 3.5rem; }
   .opening::before { left: 0.25rem; }
   .opening h1::before { left: calc(0.25rem + var(--rail) / 2 - 0.9rem - var(--railcol)); width: 1.8rem; height: 1.8rem; border-width: 0.34rem; top: calc(0.49em - 0.9rem); }
   .opening .actions::before { left: calc(0.25rem + var(--rail) / 2 - 0.65rem - var(--railcol)); width: 1.3rem; height: 1.3rem; }
   .portrait { order: -1; margin-bottom: 1.5rem; }
   .portrait img { width: 8.5rem; }
-  /* on a phone the buttons come before the summary, so they are on the first screen */
-  .opening__text { display: flex; flex-direction: column; }
-  .opening .actions { order: 1; margin-top: 1.5rem; }
-  .opening .lede { order: 2; margin-top: 1.75rem; }
+  .opening--end h1::before { width: 2.25rem; height: 0.625rem; border: 0; left: calc(0.25rem + var(--rail) / 2 - 1.125rem - var(--railcol)); top: calc(0.49em - 0.3125rem); }
   .title { padding-block: 2.25rem 1.75rem; }
 
   .indent { margin-left: 0; }
