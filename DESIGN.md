@@ -105,7 +105,7 @@ components:
 
 **Creative North Star: "The Ledger"**
 
-The site is one sheet from an accounting ledger. A career in analytics, a CFO's books and a program manager's budgets are entered the way a bookkeeper would enter them: a date in the margin, the particulars beside it, and on the home page an amount column that adds up to the figure the resume claims. The paper is the pale green that ledgers were printed on to rest the eyes, the writing is blue-black ink, and one red double rule runs down the page between the dates and the entries.
+The site is one sheet from an accounting ledger. A career in analytics, a CFO's books and a program manager's budgets are entered the way a bookkeeper would enter them: a date in the margin and the particulars beside it. The paper is the pale green that ledgers were printed on to rest the eyes, the writing is blue-black ink, and one red double rule runs down the page between the dates and the entries.
 
 The design does very little on purpose. The record is the content, so the page stays flat, ruled and quiet. The only framed objects are pictures: the photograph and the project images, each in a thin ink border with a pale mat. It refuses the usual developer-portfolio page: a dark hero, a greeting, rows of skill badges, a grid of identical project cards.
 
@@ -224,9 +224,9 @@ The head (`.head`) has the name at the left in Besley, then Resume and Portfolio
 
 `.row` with a `.when` (margin) and a `.what` (entry). Variants: `row--title` opens a page, `row--section` opens a section, `row--org` names an organisation above its roles. Inside an entry, `.lines` is a list where each item sits on its own faint ruled line; `.plain` is an ordinary list with red markers.
 
-### Ledger table (signature component)
+### Ledger table
 
-`table.book` on the home page: a caption in the Headline style, a small uppercase column head, rows shaded alternately with Green Bar, a right-aligned amount column behind its own red double rule, and a footer row whose figure is ruled off with a double line (`.total`). A sign such as the `+` after a total has class `hang`, so it sits outside the column and the digits stay aligned. The table keeps its roles for screen readers when it reflows on small screens.
+Not on any page at present: it was taken off the home page so the introduction carries only the summary. The styles remain in the stylesheet. `table.book`: a caption in the Headline style, a small uppercase column head, rows shaded alternately with Green Bar, a right-aligned amount column behind its own red double rule, and a footer row whose figure is ruled off with a double line (`.total`). A sign such as the `+` after a total has class `hang`, so it sits outside the column and the digits stay aligned. The table keeps its roles for screen readers when it reflows on small screens.
 
 ### Exhibit
 

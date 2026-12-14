@@ -56,7 +56,7 @@ Then open `http://localhost:8000/`. Opening the HTML files directly from disk do
 
 1. Save the new file as `resume/resume.pdf`, replacing the old one. Keep that exact name: links from older resumes and from LinkedIn point to it.
 2. Update `resume/index.html` so the page says the same as the PDF.
-3. If the summary changed, update the paragraph in `index.html` too, and the three amounts in its table if they changed.
+3. If the summary changed, update the paragraph in `index.html` too.
 
 People who download the file get it as `Diego-Losada-Cavestany-Resume.pdf`. That name is set by the `download` attribute on the two "Download my resume" links (`index.html` and `resume/index.html`).
 
