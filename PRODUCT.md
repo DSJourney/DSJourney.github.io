@@ -30,9 +30,9 @@ Static HTML and CSS served by GitHub Pages from the root of the `master` branch.
 - Three pages: home (`/`), resume (`/resume/`), portfolio (`/portfolio/`).
 - The resume PDF lives at `/resume/resume.pdf`. Older links to that path must keep working.
 - Old URLs (`/resume/resume.html`, `/resume/portfolio.html`) redirect to the new ones.
-- Google Tag Manager (`GTM-TPCPSC2`) is on every page.
+- Google Tag Manager (`GTM-TPCPSC2`) is on the three main pages.
 - No JavaScript is required to read any page.
-- The resume PDF is the source of truth for resume content. Do not add claims that are not in it.
+- The resume PDF is the source of truth for everything it covers. The web resume also keeps earlier roles, coursework and volunteering from the previous version of the site, word for word. Do not add claims that are in neither.
 
 ## Brand Commitments
 
