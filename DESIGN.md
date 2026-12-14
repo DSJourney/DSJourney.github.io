@@ -1,259 +1,324 @@
 ---
 name: Diego Losada Cavestany
-description: A personal site kept like an accounting ledger - dated lines, particulars, and amounts that add up.
+description: A personal site drawn as a transit line - each employer a coloured line, each role a stop that unfolds.
 colors:
-  ledger-green: "#e3eddb"
-  green-bar: "#d5e4cd"
-  print-mat: "#f4f8ef"
-  blue-black-ink: "#15223a"
-  thin-ink: "#3a4960"
-  entry-rule: "#86aba6"
-  line-rule: "#b9d0c4"
-  column-red: "#c7432e"
-  red-ink: "#a52a18"
+  paper: "#ffffff"
+  wash: "#f0f3f7"
+  ink: "#12161c"
+  ink-2: "#48515f"
+  rule: "#d5dae2"
+  blue: "#0b57d0"
+  red: "#d7372b"
+  amber: "#f0a400"
+  green: "#0e8a54"
+  slate: "#6f7a8a"
+  violet: "#6f3cc4"
+  teal: "#00869b"
+  pink: "#d0277f"
 typography:
   display:
-    fontFamily: "Besley, Rockwell, Georgia, serif"
-    fontSize: "clamp(2.5rem, 1.6rem + 3.6vw, 4rem)"
-    fontWeight: 650
-    lineHeight: 1.04
-    letterSpacing: "-0.022em"
-  headline:
-    fontFamily: "Besley, Rockwell, Georgia, serif"
-    fontSize: "1.625rem"
-    fontWeight: 650
-    lineHeight: 1.2
-    letterSpacing: "-0.012em"
+    fontFamily: "Sofia Sans, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "clamp(2.75rem, 1.45rem + 4.6vw, 5.25rem)"
+    fontWeight: 800
+    lineHeight: 0.98
+    letterSpacing: "-0.025em"
   title:
-    fontFamily: "Besley, Rockwell, Georgia, serif"
-    fontSize: "1.25rem"
-    fontWeight: 600
-    lineHeight: 1.3
-    letterSpacing: "-0.005em"
-  body:
-    fontFamily: "Libre Franklin, Franklin Gothic Medium, Helvetica Neue, Arial, sans-serif"
-    fontSize: "1.0625rem"
-    fontWeight: 400
-    lineHeight: 1.6
-  label:
-    fontFamily: "Besley, Rockwell, Georgia, serif"
-    fontSize: "0.9375rem"
-    fontWeight: 500
-    lineHeight: 1.4
-    fontFeature: "tnum, lnum"
-  amount:
-    fontFamily: "Besley, Rockwell, Georgia, serif"
-    fontSize: "1.25rem"
-    fontWeight: 500
-    fontFeature: "tnum, lnum"
-  total:
-    fontFamily: "Besley, Rockwell, Georgia, serif"
-    fontSize: "1.75rem"
+    fontFamily: "Sofia Sans, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "clamp(2.75rem, 1.9rem + 3vw, 4.25rem)"
+    fontWeight: 800
+    lineHeight: 1
+    letterSpacing: "-0.025em"
+  subtitle:
+    fontFamily: "Sofia Sans, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "1.5rem"
     fontWeight: 700
-    fontFeature: "tnum, lnum"
-  onward:
-    fontFamily: "Besley, Rockwell, Georgia, serif"
-    fontSize: "clamp(1.5rem, 1.2rem + 1.4vw, 2.125rem)"
-    fontWeight: 600
+    lineHeight: 1.3
+  role:
+    fontFamily: "Sofia Sans, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "1.4375rem"
+    fontWeight: 750
     lineHeight: 1.2
-    letterSpacing: "-0.015em"
-  control:
-    fontFamily: "Libre Franklin, Franklin Gothic Medium, Helvetica Neue, Arial, sans-serif"
+    letterSpacing: "-0.008em"
+  wordmark:
+    fontFamily: "Sofia Sans, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "1.3125rem"
+    fontWeight: 800
+    letterSpacing: "-0.01em"
+  lede:
+    fontFamily: "Sofia Sans, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "1.1875rem"
+    fontWeight: 400
+    lineHeight: 1.55
+  body:
+    fontFamily: "Sofia Sans, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 400
+    lineHeight: 1.5
+  button:
+    fontFamily: "Sofia Sans, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 700
+    lineHeight: 1.2
+  small:
+    fontFamily: "Sofia Sans, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "1rem"
-    fontWeight: 600
-    lineHeight: 1.2
-  column-head:
-    fontFamily: "Libre Franklin, Franklin Gothic Medium, Helvetica Neue, Arial, sans-serif"
-    fontSize: "0.75rem"
-    fontWeight: 650
-    letterSpacing: "0.09em"
+    fontWeight: 400
+    lineHeight: 1.5
+  control:
+    fontFamily: "Sofia Sans, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 700
+rounded:
+  radius: "0.375rem"
+  focus: "3px"
+  round: "50%"
 spacing:
-  margin: "10.5rem"
-  gutter: "2.75rem"
-  amount: "8.5rem"
-  measure: "38rem"
-  row: "1.35rem"
-  section: "3.5rem"
+  rail: "0.75rem"
+  when: "10.75rem"
+  railcol: "3.75rem"
+  markc: "2.05rem"
+  measure: "72ch"
+  wrap: "72rem"
 components:
-  button-primary:
-    backgroundColor: "{colors.blue-black-ink}"
-    textColor: "{colors.ledger-green}"
-    rounded: "0"
-    padding: "0.55rem 1.15rem"
-    height: "2.75rem"
-  button-primary-hover:
-    backgroundColor: "{colors.red-ink}"
-    textColor: "{colors.print-mat}"
+  button:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+    typography: "{typography.button}"
+    rounded: "{rounded.radius}"
+    padding: "0.7rem 1.2rem"
+  button-hover:
+    backgroundColor: "{colors.blue}"
+    textColor: "{colors.paper}"
   button-quiet:
-    backgroundColor: "transparent"
-    textColor: "{colors.blue-black-ink}"
-    rounded: "0"
-    padding: "0.55rem 1.15rem"
-    height: "2.75rem"
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    typography: "{typography.button}"
+    rounded: "{rounded.radius}"
+    padding: "0.7rem 1.2rem"
   button-quiet-hover:
-    backgroundColor: "{colors.blue-black-ink}"
-    textColor: "{colors.ledger-green}"
-  exhibit:
-    backgroundColor: "{colors.print-mat}"
-    rounded: "0"
-    padding: "0.4rem"
+    backgroundColor: "{colors.wash}"
+    textColor: "{colors.ink}"
+  sign-plate:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+    typography: "{typography.body}"
+    rounded: "{rounded.radius}"
+    padding: "0.5rem 0.9rem 0.55rem"
+  toggle-all:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    typography: "{typography.control}"
+    rounded: "{rounded.radius}"
+    padding: "0.3rem 0.8rem"
+  toggle-all-hover:
+    backgroundColor: "{colors.wash}"
+  roundel:
+    backgroundColor: "{colors.paper}"
+    rounded: "{rounded.round}"
+    size: "1.5rem"
+  roundel-open:
+    backgroundColor: "{colors.ink}"
+  exhibit-mark:
+    backgroundColor: "{colors.paper}"
+    rounded: "{rounded.radius}"
+  foot:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+    padding: "1.5rem 0"
 ---
 
 # Design System: Diego Losada Cavestany
 
+Everything below describes what is in `assets/css/site.css` today. The colours, sizes and column widths are set once at the top of that file, in the block called "2. Tokens". Change a value there and every page follows.
+
 ## Overview
 
-**Creative North Star: "The Ledger"**
+**Creative North Star: "The Line"**
 
-The site is one sheet from an accounting ledger. A career in analytics, a CFO's books and a program manager's budgets are entered the way a bookkeeper would enter them: a date in the margin and the particulars beside it. The paper is the pale green that ledgers were printed on to rest the eyes, the writing is blue-black ink, and one red double rule runs down the page between the dates and the entries.
+The site is drawn like the strip map inside a train carriage. A career is a line you can ride: each employer is a thick coloured line, each role is a stop on it, and the visitor opens only the stops they care about. The ground is white, the ink is near-black, and the only strong colour on a page is the line itself.
 
-The design does very little on purpose. The record is the content, so the page stays flat, ruled and quiet. The only framed objects are pictures: the photograph and the project images, each in a thin ink border with a pale mat. It refuses the usual developer-portfolio page: a dark hero, a greeting, rows of skill badges, a grid of identical project cards.
+Everything else is signage. Section headings are black sign plates hanging from a ruled ink line, buttons are enamel plates, the foot of every page is a black sign band, and the page that does not exist ends the line with a terminus bar. One typeface does all of it. Nothing floats, glows or casts a shadow; things are separated by rules and by space.
 
-The stylesheet is `assets/css/site.css`. Its section 2 holds every value named here as a CSS custom property (`--paper`, `--ink`, `--margin` and so on).
+The site is not a developer-portfolio template: no dark hero, no greeting banner, no skill badges, no grid of equal project cards.
 
 **Key Characteristics:**
-
-- One light theme. Green paper, blue-black ink, red and blue-green rules.
-- Two columns on every page: a right-aligned date margin and the entry beside it, split by the red double rule.
-- Rules carry the structure. There are no cards, no panels and no rounded corners.
-- Figures are set in tabular Clarendon numerals so they line up in a column.
-- The site reads fully without JavaScript and without motion.
+- White ground, near-black ink, one saturated line colour per run of stops.
+- One typeface, Sofia Sans, from regular text up to weight 800 for names and page titles.
+- A thick rail (0.75rem) with white roundels ringed in ink; an open stop becomes a bullseye.
+- A stop unfolds in place while the rail keeps running beside it.
+- Flat throughout: rules and space separate things, never boxes or shadows.
+- Works without JavaScript; the script only adds three conveniences on the resume.
 
 ## Colors
 
-A printed ledger's palette: one paper, one ink, two rule colours.
+A white sheet, near-black ink, and a small set of saturated map colours that each mean one thing.
 
 ### Primary
+- **Blue** (`--blue`, #0b57d0): the Meta line on the resume, and the site's one accent. As accent it is the ring of the wordmark roundel, the underline under the current page in the navigation, the focus outline, the underline that appears when a link is hovered, the hover fill of the filled button, the text selection colour, and the rail on the home page and the 404 page.
 
-- **Blue-Black Ink** (`#15223a`, `--ink`): all text, the double rule under the head and above the foot, the rules that open a section, the primary button, the border round an attached picture.
-- **Thin Ink** (`#3a4960`, `--ink-soft`): the same ink written lighter, for dates, places, notes and the contact links in the head.
+### Secondary: resume lines (one per employer)
+- **Red** (`--red`, #d7372b): JCEP.
+- **Amber** (`--amber`, #f0a400): The Beerket.
+- **Green** (`--green`, #0e8a54): education.
+- **Slate** (`--slate`, #6f7a8a): earlier roles. This is also what a stop gets when it has no `data-line`.
 
-### Secondary
-
-- **Column Red** (`#c7432e`, `--rule-red`): the vertical double rule, the rule in front of the amount column, link underlines, list markers. Decoration only: it never carries text.
-- **Red Ink** (`#a52a18`, `--red-ink`): a darker red that is safe for text. Link hover, the focus outline, the primary button on hover.
+### Tertiary: portfolio lines (one per kind of work)
+- **Violet** (`--violet`, #6f3cc4): Built with AI.
+- **Teal** (`--teal`, #00869b): Data Science.
+- **Pink** (`--pink`, #d0277f): Project Management & Consulting.
 
 ### Neutral
-
-- **Ledger Green** (`#e3eddb`, `--paper`): the ground of every page.
-- **Green Bar** (`#d5e4cd`, `--paper-bar`): the shading on alternate rows of a table, as on green-bar paper.
-- **Print Mat** (`#f4f8ef`, `--paper-lift`): the border area round a photograph or project picture.
-- **Entry Rule** (`#86aba6`, `--rule`): horizontal rules between entries.
-- **Line Rule** (`#b9d0c4`, `--rule-faint`): fainter rules between the lines inside one entry.
+- **Paper** (`--paper`, #ffffff): the ground of every page, the inside of a roundel, the outlined button.
+- **Ink** (`--ink`, #12161c): all main text, the 2px rules, roundel rings, sign plates, the filled button, the foot band, the chevron, the dotted transfer rail.
+- **Ink 2** (`--ink-2`, #48515f): secondary text only, such as places, the hint beside a heading, the contact links in the head, and "(in progress)" notes.
+- **Rule** (`--rule`, #d5dae2): the 1px hairline between entries, the frame around portfolio pictures and icon boxes, the hover underline in the navigation.
+- **Wash** (`--wash`, #f0f3f7): the hover fill on outlined controls (the outlined button and Expand all), and nothing else.
 
 ### Named Rules
+**The One Owner Rule.** Every line colour has exactly one owner. On the resume the owner is an employer (blue Meta, red JCEP, amber The Beerket, green education, slate earlier roles). On the portfolio the owner is a kind of work (violet, teal, pink), and none of those three is shared with an employer. A new employer or a new kind of work gets a new colour; it never borrows one.
 
-**The No Red Figures Rule.** An amount is never set in red. In a ledger red means a loss, and every figure on this site is a gain.
+**The Blue Exception Rule.** Blue is the only line colour that also works as the site accent. No other line colour is used for links, buttons, focus or decoration.
 
-**The Two Reds Rule.** Column Red is for rules and underlines only. Text that turns red (hover, focus) uses Red Ink, which passes AA contrast on both paper colours (5.9:1 and 5.4:1).
+**The Line Carries the Colour Rule.** Line colours appear only on the rail and on the small marks that belong to it: the dash in front of each bullet inside a stop, the underline on a role when its row is hovered, and the underline on a linked project name. They are never used for text or for filled areas.
 
 ## Typography
 
-**Display Font:** Besley (with Rockwell, Georgia, serif). A Clarendon: the slab-serif style that ledger headings, receipts and bank forms were printed in. It has true tabular figures.
+**Typeface:** Sofia Sans, self-hosted from `assets/fonts/` (two variable files, Latin and Latin Extended, SIL Open Font License), with `system-ui, -apple-system, "Segoe UI", sans-serif` as the fallback while it loads.
 
-**Body Font:** Libre Franklin (with Franklin Gothic Medium, Helvetica Neue, Arial). A plain American gothic of the same era, for everything that is read at length.
+It is a signage-style sans: plain, slightly condensed, steady at heavy weights. Hierarchy comes from size and weight alone. There is no second typeface, no italic and no all-capitals labelling. Numerals are lining everywhere, and dates use tabular numerals so they line up in their column.
 
-Both are variable fonts, hosted in `assets/fonts/` and loaded from `site.css`. Nothing is fetched from a font service.
+Weights in use: 400 (running text, which is the default because the stylesheet sets no weight on the body), 500 (organisation names, places, notes), 600 (dates, the subtitle under a page title), 700 (navigation, buttons, sign plates, subtitles, labels), 750 (role and project names, the bold lead-in of a bullet) and 800 (the name, page titles, the wordmark).
 
 ### Hierarchy
-
-- **Display** (650, `clamp(2.5rem, 1.6rem + 3.6vw, 4rem)`, line-height 1.04, tracking -0.022em): the `h1` of a page, including the name on the home page.
-- **Headline** (650, 1.625rem, 1.2): `h2`, the name of a section, and the caption of the ledger table.
-- **Title** (600, 1.25rem, 1.3): `h3`, an organisation, a degree or a project.
-- **Role** (Libre Franklin 650, 1.0625rem): `h4`, a job title inside an organisation.
-- **Body** (400, 1.0625rem, line-height 1.6): running text. Lines stop at 38rem (`--measure`), about 72 characters.
-- **Label** (Besley 500, 0.9375rem, tabular lining figures, right-aligned): everything in the date margin.
-- **Amount** (Besley 500, 1.25rem, tabular lining figures): the figures in the amount column.
-- **Total** (Besley 700, 1.75rem, tabular lining figures): the figure a column adds up to. The largest number on the page, because it is the proof.
-- **Onward** (Besley 600, `clamp(1.5rem, 1.2rem + 1.4vw, 2.125rem)`): the links on the last line of a page.
-- **Control** (Libre Franklin 600, 1rem, line-height 1.2): button text.
-- **Column head** (Libre Franklin 650, 0.75rem, uppercase, tracking 0.09em): the "Date / Description / Amount" header of the ledger table, and nowhere else.
+- **Display** (`--fs-display`, 800, 2.75rem growing to 5.25rem with the window, line-height 0.98, tracking -0.025em): the name on the home page and the heading on the 404 page. The sentence under the 404 heading is a lede.
+- **Title** (`--fs-title`, 800, 2.75rem growing to 4.25rem, line-height 1, tracking -0.025em): "Resume" and "Portfolio".
+- **Subtitle** (`--fs-subtitle`, 700, 1.5rem, line-height 1.3): the job title under the name. Under a page title the same line is set smaller (lede size, weight 600).
+- **Role** (`--fs-role`, 750, 1.4375rem, line-height 1.2, tracking -0.008em): the role on a stop, a project name, a certification name.
+- **Wordmark** (800, 1.3125rem, tracking -0.01em): the name in the head.
+- **Lede** (`--fs-lede`, 400, 1.1875rem, line-height 1.55, at most 62 characters wide on the home page): the summary on the home page.
+- **Body** (`--fs-body`, 400, 1.125rem, line-height 1.5, at most 72 characters wide through `--measure`): all running text. Sign plates use this size at weight 700.
+- **Button** (700, 1.0625rem, line-height 1.2): both button kinds. The place under the home subtitle is also 1.0625rem, at weight 500.
+- **Small** (`--fs-small`, 1rem): contact links in the head and the hint beside a heading.
+- **Control** (700, 0.9375rem): the Expand all button; on a phone, the dates above a role (weight 600).
 
 ### Named Rules
-
-**The Figures In Besley Rule.** Dates and amounts are always Besley with `font-variant-numeric: tabular-nums lining-nums`. Libre Franklin has no tabular figures, so numbers that must align never use it.
+**The One Voice Rule.** Sofia Sans is the only typeface. If something needs to stand out, make it bigger or heavier.
 
 ## Layout
 
-One sheet, at most 68rem wide, centred, with side padding of `clamp(0.875rem, 4vw, 2.5rem)`.
+**The wrap.** Every page sits in one centred column, at most 72rem wide (`.wrap`), with side padding that grows from 1.25rem to 3rem with the window. The body is a vertical stack so the foot band always sits at the bottom of the window.
 
-Every line on the sheet is a `.row`: a two-column grid of the date margin (`--margin`, 10.5rem) and the entry (the rest), with a gutter of 2.75rem (`--gutter`). The red double rule runs down the middle of the gutter for the full height of the page. A row has 1.35rem of space above and below and an Entry Rule underneath. A row that opens a section has 3.5rem above it and an ink rule underneath.
+**The three columns.** The resume is built on one grid, set by three tokens:
+- a date column, 10.75rem wide (`--when`), with dates right-aligned towards the rail;
+- a rail column, 3.75rem wide (`--railcol`), with the 0.75rem rail (`--rail`) running down its centre;
+- the content, which takes the rest, plus a 2.75rem column at the far right for the chevron.
 
-The home page adds a third column to its table: the amount column (`--amount`, 8.5rem), with its own red double rule in front.
+Plain rows (skills, certifications, volunteering) and the summary paragraph use the same widths with no rail, so their text starts on the same vertical edge as the roles. Text is held to 72 characters (`--measure`).
 
-Two breakpoints:
+**The home page.** The rail sits at the left edge in a 5rem column and runs from the head rule down to the foot. Text is on the left, the portrait on the right (13rem to 20rem wide).
 
-- **Below 54rem** the contact links drop to their own line under the name in the head, the photograph moves above the name, and portfolio pictures stack above their text.
-- **Below 44rem** the date margin folds away. Dates sit above their entry, the red rule moves to the left edge of the sheet, and each table row becomes a small grid with the amount at the right. A margin label that belongs to a page heading (the place on the home page, the code on the 404 page) moves under the heading, so no small label ever sits above an `h1`.
+**The portfolio.** There is no date column. Each project is a row with a picture column (22rem in every section, set by `--exhibit` on `.works`) and a text column, 2.25rem apart, to the right of the rail.
 
-The layout holds from 320px wide.
+**Rhythm.** Sections are separated by a 2px ink rule and 3.5rem of space below their content. Stops have 1.15rem of padding above and below; plain rows 0.85rem; project rows about 2rem. A 1px hairline separates neighbouring entries and starts at the content edge, never crossing the rail.
+
+**Breakpoints.**
+- **54rem and below:** the contact links in the head drop to their own row; the portrait shrinks to 11rem; each project row stacks, picture above text, with the picture at most 26rem wide.
+- **46rem and below (phone):** the date column disappears (`--when` becomes 0), the rail column narrows to 2.5rem and the rail to 0.625rem, so the line runs down the left edge. Dates move above the role in smaller type and the place drops to its own line. Plain rows stack, label above text. The home page becomes one column with a small portrait (8.5rem) on top and a 2.75rem rail column. Type steps down: body and lede 1.0625rem, subtitle 1.3125rem, role 1.1875rem. Every role starts closed.
+- **Print:** navigation, contact links, buttons, the hint, chevrons and the foot are hidden; type is set in points (body 11pt, role 13pt); every role is open; colours print as shown; entries avoid breaking across pages.
 
 ## Elevation & Depth
 
-The sheet is flat. Structure comes from rules and from the green-bar shading. There are no shadows anywhere in the stylesheet, and pictures sit square to the columns.
+The site is flat. There are no drop shadows, no visible gradients, no blur and no layers. Depth is replaced by three kinds of separation: the 2px ink rule (under the head, above each section), the 1px hairline between entries, and white space.
+
+Two lines in the stylesheet use shadow or gradient syntax to draw a flat mark, and neither is an exception to this: the white ring inside an open roundel is drawn with an inset `box-shadow`, and the hairline above a project row is drawn with a one-colour `linear-gradient`.
+
+**Shadow Vocabulary:** none.
 
 ### Named Rules
-
-**The Flat Sheet Rule.** Nothing casts a shadow and nothing is tilted. A page that renders ink and rules should not imitate a physical object with CSS effects.
+**The Flat Sign Rule.** If something needs to stand apart, rule it off or give it room. Never lift it.
 
 ## Shapes
 
-Square corners everywhere: no `border-radius` in the stylesheet. Rules are 1px (entries), 1.5px (the line above a total, button borders) or a 4px double rule (the head, the foot, the red column rule). A total is closed with two 1.5px lines 2px apart under the figure.
+- **Plates:** buttons, pictures, the portrait, the icon box and the skip link share one small corner radius (0.375rem, `--radius`). A sign plate is square on top, where it meets the rule, and rounded only at the bottom.
+- **Roundels:** perfect circles, white inside, with a heavy ink ring. Standard size 1.5rem with a 0.3rem ring. The transfer roundel is 1rem with a 0.2rem ring. The home page has a large one beside the name (2.25rem, 0.4rem ring) and a standard one beside the buttons.
+- **The rail:** a square-ended bar, 0.75rem thick. On the first stop it begins at the roundel; on the last it ends at the roundel.
+- **Rules:** 2px in ink for structure, 1px in the rule colour between entries, a 0.25rem underline for the current page.
+- **Focus:** a 3px blue outline, 3px away from the element, with 3px corners. On the black foot band the outline is white.
 
 ## Components
 
-### Buttons
+### The stop (signature component)
+One role on the resume. It is a native `<details class="stop">`, so it opens and closes with a click, a tap or the keyboard, with no script.
+- **Closed row (the `<summary>`):** a four-column grid: dates (weight 600, tabular numerals, right-aligned), roundel, the role with the organisation and place beneath it, and a chevron at the far right.
+- **Colour:** `data-line` on the stop picks the rail colour: `meta` blue, `jcep` red, `beerket` amber, `edu` green. Leave it out for slate.
+- **Hover:** the roundel grows slightly (scale 1.18) and the role gets an underline in the line colour.
+- **Open:** the roundel fills with ink and keeps a white inner ring (a bullseye), the chevron turns upside down, and the body appears under the role, indented to the content edge. The rail keeps running beside it for the full height.
+- **Body:** usually a list (`.lines`) where each item starts with a short dash in the line colour and may begin with a bold lead-in. A list of dated one-liners uses `.dated` (year, then text). A plain paragraph also works.
+- **Focus:** the blue outline around the whole row.
 
-Squared blocks of ink, at least 2.75rem tall, padding 0.55rem by 1.15rem, text in Libre Franklin 600 at 1rem.
+### The transfer stop
+A year that is not a job (`.stop.stop--transfer`, a plain `<div>` with `.stop__row`). The rail becomes a thin dotted ink line (0.25rem), the roundel is small, the text is at body size in weight 700, there is no chevron and it does not unfold.
 
-- **Primary** (`.btn`): ink background, paper text. Hover: Red Ink background. Pressed: moves down 1px.
-- **Quiet** (`.btn .btn--quiet`): transparent with a 1.5px ink border. Hover: fills with ink.
-- **Focus** (all controls and links): a 2px Red Ink outline, 3px away from the element.
+### Sign plate (section heading)
+Each section (`.sec`) starts with a 2px ink rule across the full width. The heading is a black plate with white text (body size, weight 700) hanging directly from that rule: its top edge touches the rule and only its bottom corners are rounded. This is deliberate; do not add space between the rule and the plate. A short hint (`.sec__hint`) and the Expand all button can sit on the same row.
 
-One primary button per view. A download button carries a small down-arrow drawn in SVG (`.btn__icon`).
+### Enamel plate buttons
+- **Filled (`.btn`):** ink background, white text, 2px ink border, 0.375rem corners, padding 0.7rem by 1.2rem. Hover turns the fill and border blue. Used for the one main action in a group.
+- **Outlined (`.btn--quiet`):** white background, ink text, the same border. Hover fills it with wash. Used for the other actions.
+- A button may carry a small line icon (1rem) before its label. Groups of buttons (`.actions`) wrap with a 0.75rem gap.
+- **Expand all (`.toggle-all`):** a smaller outlined plate (padding 0.3rem by 0.8rem, 0.9375rem type) pushed to the right end of the section head.
 
-### Links
+### The work row
+One project on the portfolio (`<article class="work">` inside `<div class="works">`). A roundel on the rail, then a picture column (`.exhibit`) and a text column. `data-line` on `.works` picks the colour: `ai` violet, `ds` teal, `pm` pink. Pictures have a 1px hairline border and small corners. The project name is at role size; when it is a link its underline is in the line colour. Labels inside the text ("Goal:", "Stack:") are weight 700, and the closing line (`.work__where`) is weight 700. A section with a single project shows the roundel without a rail.
 
-Ink text with a thin Column Red underline. Hover turns the text and underline Red Ink. A link that leaves the site has class `ext`, which adds a small diagonal arrow after it.
+### The icon box
+When a project has an app icon instead of a screenshot, use `.exhibit.exhibit--mark`: the icon is shown at 8rem, centred in a white box in 16:9 proportion, with the same 1px hairline frame and small corners as every other picture. The box is not tinted.
 
-### Sheet head and foot
+### Plain rows
+For content that is not on a line.
+- **`.pairs`:** a label and its text side by side (label weight 700, in the width of the date and rail columns), with a hairline between rows. Used for skills and project lists.
+- **`.item`:** a date, then a name and details, aligned to the same columns as the stops but with no rail. Used for certifications and volunteering.
+- **`.indent`:** a single paragraph starting at the content edge.
 
-The head (`.head`) has the name at the left in Besley, then Resume and Portfolio, then the contact links in Thin Ink after a hairline. It is closed with a 4px double ink rule. The current page is underlined with a red double line (`aria-current="page"`). The foot (`.foot`) mirrors it, opened by the same double rule.
+### The head
+The same on every page: the wordmark at the left (a small blue-ringed roundel, then the name in weight 800), the navigation and the contact links at the right, and a 2px ink rule beneath. The current page has a 0.25rem blue underline; other navigation links get a grey one on hover. Contact links are smaller and in ink 2.
 
-### Row and entry
+### The foot
+A full-width black band with white text: the name at the left, the contact links at the right.
 
-`.row` with a `.when` (margin) and a `.what` (entry). Variants: `row--title` opens a page, `row--section` opens a section, `row--org` names an organisation above its roles. Inside an entry, `.lines` is a list where each item sits on its own faint ruled line; `.plain` is an ordinary list with red markers.
+### The home rail
+On the home page a blue rail runs down the left from the head rule to the foot, with a large roundel beside the name and a standard one beside the buttons. On load the rail draws downwards and the roundels land after it.
 
-### Ledger table
+### The terminus bar
+On the 404 page the rail stops level with the heading and ends in a short ink bar across it (2.75rem by 0.75rem) instead of a roundel. There is no roundel beside the buttons.
 
-Not on any page at present: it was taken off the home page so the introduction carries only the summary. The styles remain in the stylesheet. `table.book`: a caption in the Headline style, a small uppercase column head, rows shaded alternately with Green Bar, a right-aligned amount column behind its own red double rule, and a footer row whose figure is ruled off with a double line (`.total`). A sign such as the `+` after a total has class `hang`, so it sits outside the column and the digits stay aligned. The table keeps its roles for screen readers when it reflows on small screens.
-
-### Exhibit
-
-`.exhibit` is a project picture: a 1px ink border and a 0.4rem Print Mat. The image is blended with `mix-blend-mode: multiply`, so the white of a chart or screenshot takes the tone of the mat instead of sitting on it as a bright rectangle. The home-page photograph (`.portrait`) uses the same frame. `.exhibit--mark` is for a logo or icon and keeps it small on the paper. A `.work` row puts the picture beside the text (5 parts to 6); `work--feature` gives a screenshot the full width with the text under it. When a wide screenshot cannot be read on a phone, a `<picture>` element serves a tighter capture below 44rem.
-
-### Motion
-
-One moment, on the home page only, and only when the visitor has not asked for reduced motion: the head rule draws across, the red rule draws down, the opening text and photograph settle in, and the double line under the total draws last. It takes under two seconds, uses `cubic-bezier(0.16, 1, 0.3, 1)`, and the page is complete without it. The other pages do not animate.
+### Behaviour
+- **Unfolding:** in browsers that support `interpolate-size`, a stop opens and closes with a 0.45s height animation and a short fade. In other browsers it opens instantly. Both work without JavaScript.
+- **Starting state:** in the HTML every role is closed. On a wide screen the script opens the role marked `data-open-wide`. At 46rem and below it opens nothing, so the whole line of roles is visible first. Without JavaScript every role starts closed on any screen.
+- **Expand all / Collapse all:** the button is hidden in the HTML and shown by the script. It opens every role in its section, or closes them all if they are all open, and changes its label to match.
+- **Print:** the script opens every role before printing, and the print styles also force the content visible.
+- **Reduced motion:** when the visitor's system asks for less motion, every animation and transition is switched off.
+- **Easing:** one curve for all movement (`--ease`), fast at the start and slowing to a stop.
 
 ## Do's and Don'ts
 
 ### Do:
-
-- **Do** put every new piece of content in a `.row`, with its date or a short label in `.when`.
-- **Do** set dates and amounts in Besley with tabular figures.
-- **Do** keep running text to the 38rem measure.
-- **Do** separate things with a rule: Entry Rule between entries, Line Rule inside one, ink to open a section.
-- **Do** use Red Ink (`#a52a18`) whenever red has to be read as text.
-- **Do** give every image real `width` and `height` attributes and a factual `alt`.
-- **Do** keep every figure on the site identical to the resume PDF.
+- **Do** change colours, sizes and column widths in the token block at the top of `site.css`, not inside individual rules.
+- **Do** give every new employer or kind of work its own colour, added as a new token and a new `data-line` value.
+- **Do** add a role by copying a whole `<details class="stop">` block, and a project by copying a whole `<article class="work">` block.
+- **Do** keep the sign plate touching its 2px rule.
+- **Do** use one filled button per group for the main action and outlined buttons for the rest.
+- **Do** keep text to the 72-character measure and aligned to the content edge of the grid.
+- **Do** keep stops as native `<details>` elements so they work without JavaScript, and mark at most one role per page with `data-open-wide`.
+- **Do** use `.exhibit--mark` for an app icon so it is shown at its own size, not stretched to fill the picture column.
 
 ### Don't:
-
-- **Don't** set an amount in red.
-- **Don't** add cards, panels, rounded corners, gradients, drop shadows or tilted elements.
-- **Don't** add a dark theme. The paper is the design.
-- **Don't** add a third typeface, or an icon font.
-- **Don't** use Column Red (`#c7432e`) for text: it does not have enough contrast on the paper.
-- **Don't** animate the resume or portfolio pages.
-- **Don't** add skill badges, progress bars, a greeting headline or a grid of identical project cards.
+- **Don't** add a second typeface, italics or all-capitals labels.
+- **Don't** add drop shadows, visible gradients, blur or glow.
+- **Don't** put content in cards or boxes; separate entries with a hairline and space.
+- **Don't** reuse an employer's colour for anything else, and don't give a portfolio line an employer's colour. Blue as the site accent is the one exception.
+- **Don't** use a line colour for text or for a filled area.
+- **Don't** use wash for anything but a hover fill: not as a page, section or panel background.
+- **Don't** open several roles by default, and don't open any by default on a phone.
+- **Don't** make a transfer stop unfold or give it a chevron.
+- **Don't** add small label lines above headings; the sign plate is the only section label.
