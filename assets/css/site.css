@@ -290,8 +290,8 @@ a:hover { text-decoration-color: var(--blue); text-decoration-thickness: 0.16em;
    Each project is an <article class="work"> on a line. The section's
    data-line picks the colour.                                               */
 
-.works { --when: 0rem; --line: var(--slate); --exhibit: 19rem; }   /* --exhibit: width of the picture column */
-.works[data-line="ai"] { --line: var(--violet); --exhibit: 23rem; }
+.works { --when: 0rem; --line: var(--slate); --exhibit: 22rem; }   /* --exhibit: width of the picture column */
+.works[data-line="ai"] { --line: var(--violet); }
 .works[data-line="ds"] { --line: var(--teal); }
 .works[data-line="pm"] { --line: var(--pink); }
 
@@ -313,8 +313,8 @@ a:hover { text-decoration-color: var(--blue); text-decoration-thickness: 0.16em;
 .works > .work:first-child::after { top: calc(var(--markc) - 0.75rem); }
 
 .exhibit img { width: 100%; border: 1px solid var(--rule); border-radius: var(--radius); }
-/* an app icon instead of a picture: shown at its own size on a tinted panel */
-.exhibit--mark { display: grid; place-items: center; aspect-ratio: 16 / 9; background: var(--wash); border-radius: var(--radius); }
+/* an app icon instead of a picture: shown at its own size inside the same frame */
+.exhibit--mark { display: grid; place-items: center; aspect-ratio: 16 / 9; border: 1px solid var(--rule); border-radius: var(--radius); }
 .exhibit--mark img { width: 8rem; border: 0; }
 .work h3 { font-size: var(--fs-role); font-weight: 750; line-height: 1.2; letter-spacing: -0.008em; }
 .work h3 a { text-decoration-color: var(--line); text-decoration-thickness: 0.12em; }
