@@ -84,7 +84,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="when"><a class="ext" href="https://github.com/DSJourney/monkiness" target="_blank" rel="noopener">GitHub</a></p>
       <div class="what">
         <figure class="exhibit">
-          <img src="/assets/img/monkiness-fit-check.webp" alt="Monkiness showing a fit check on sample data: four requirements from a job posting, marked missing, partly met or met against the résumé." width="1600" height="1015">
+          <picture>
+            <!-- On phones the full window is too small to read, so the fit check is shown on its own. -->
+            <source media="(max-width: 44rem)" srcset="/assets/img/monkiness-fit-check-narrow.webp" width="968" height="1248">
+            <img src="/assets/img/monkiness-fit-check.webp" alt="Monkiness showing a fit check on sample data: four requirements from a job posting, marked missing, partly met or met against the résumé." width="1600" height="1015">
+          </picture>
         </figure>
         <div>
           <h3><a href="https://github.com/DSJourney/monkiness" target="_blank" rel="noopener">Monkiness</a> <span class="note">(in progress)</span></h3>

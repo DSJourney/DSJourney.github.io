@@ -46,6 +46,27 @@ typography:
     fontSize: "1.25rem"
     fontWeight: 500
     fontFeature: "tnum, lnum"
+  total:
+    fontFamily: "Besley, Rockwell, Georgia, serif"
+    fontSize: "1.75rem"
+    fontWeight: 700
+    fontFeature: "tnum, lnum"
+  onward:
+    fontFamily: "Besley, Rockwell, Georgia, serif"
+    fontSize: "clamp(1.5rem, 1.2rem + 1.4vw, 2.125rem)"
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "-0.015em"
+  control:
+    fontFamily: "Libre Franklin, Franklin Gothic Medium, Helvetica Neue, Arial, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 600
+    lineHeight: 1.2
+  column-head:
+    fontFamily: "Libre Franklin, Franklin Gothic Medium, Helvetica Neue, Arial, sans-serif"
+    fontSize: "0.75rem"
+    fontWeight: 650
+    letterSpacing: "0.09em"
 spacing:
   margin: "10.5rem"
   gutter: "2.75rem"
@@ -86,7 +107,7 @@ components:
 
 The site is one sheet from an accounting ledger. A career in analytics, a CFO's books and a program manager's budgets are entered the way a bookkeeper would enter them: a date in the margin, the particulars beside it, and on the home page an amount column that adds up to the figure the resume claims. The paper is the pale green that ledgers were printed on to rest the eyes, the writing is blue-black ink, and one red double rule runs down the page between the dates and the entries.
 
-The design does very little on purpose. The record is the content, so the page stays flat, ruled and quiet, and the only objects with any lift are things attached to the sheet: the photograph and the project pictures. It refuses the usual developer-portfolio page: a dark hero, a greeting, rows of skill badges, a grid of identical project cards.
+The design does very little on purpose. The record is the content, so the page stays flat, ruled and quiet. The only framed objects are pictures: the photograph and the project images, each in a thin ink border with a pale mat. It refuses the usual developer-portfolio page: a dark hero, a greeting, rows of skill badges, a grid of identical project cards.
 
 The stylesheet is `assets/css/site.css`. Its section 2 holds every value named here as a CSS custom property (`--paper`, `--ink`, `--margin` and so on).
 
@@ -136,13 +157,16 @@ Both are variable fonts, hosted in `assets/fonts/` and loaded from `site.css`. N
 
 ### Hierarchy
 
-- **Display** (650, `clamp(2.5rem, 1.6rem + 3.6vw, 4rem)`, line-height 1.04, tracking -0.022em): the `h1` of a page. On the home page the name runs to 4.5rem.
+- **Display** (650, `clamp(2.5rem, 1.6rem + 3.6vw, 4rem)`, line-height 1.04, tracking -0.022em): the `h1` of a page, including the name on the home page.
 - **Headline** (650, 1.625rem, 1.2): `h2`, the name of a section, and the caption of the ledger table.
 - **Title** (600, 1.25rem, 1.3): `h3`, an organisation, a degree or a project.
 - **Role** (Libre Franklin 650, 1.0625rem): `h4`, a job title inside an organisation.
 - **Body** (400, 1.0625rem, line-height 1.6): running text. Lines stop at 38rem (`--measure`), about 72 characters.
 - **Label** (Besley 500, 0.9375rem, tabular lining figures, right-aligned): everything in the date margin.
-- **Amount** (Besley 500, 1.25rem, tabular lining figures; total 700 at 1.5rem): the figures in the amount column.
+- **Amount** (Besley 500, 1.25rem, tabular lining figures): the figures in the amount column.
+- **Total** (Besley 700, 1.75rem, tabular lining figures): the figure a column adds up to. The largest number on the page, because it is the proof.
+- **Onward** (Besley 600, `clamp(1.5rem, 1.2rem + 1.4vw, 2.125rem)`): the links on the last line of a page.
+- **Control** (Libre Franklin 600, 1rem, line-height 1.2): button text.
 - **Column head** (Libre Franklin 650, 0.75rem, uppercase, tracking 0.09em): the "Date / Description / Amount" header of the ledger table, and nowhere else.
 
 ### Named Rules
@@ -159,24 +183,18 @@ The home page adds a third column to its table: the amount column (`--amount`, 8
 
 Two breakpoints:
 
-- **Below 54rem** the contact links leave the head (they stay in the foot), the photograph moves above the name, and portfolio pictures stack above their text.
-- **Below 44rem** the date margin folds away. Dates sit above their entry, the red rule moves to the left edge of the sheet, and each table row becomes a small grid with the amount at the right.
+- **Below 54rem** the contact links drop to their own line under the name in the head, the photograph moves above the name, and portfolio pictures stack above their text.
+- **Below 44rem** the date margin folds away. Dates sit above their entry, the red rule moves to the left edge of the sheet, and each table row becomes a small grid with the amount at the right. A margin label that belongs to a page heading (the place on the home page, the code on the 404 page) moves under the heading, so no small label ever sits above an `h1`.
 
 The layout holds from 320px wide.
 
 ## Elevation & Depth
 
-The sheet is flat. Structure comes from rules and from the green-bar shading, never from shadow.
-
-One exception: the photograph on the home page is a print attached to the sheet, turned 1.4 degrees, with a mat and one soft shadow underneath.
-
-### Shadow Vocabulary
-
-- **Attached print** (`box-shadow: 0 0.5rem 1.2rem -0.6rem rgb(21 34 58 / 0.45)`): the home-page photograph only.
+The sheet is flat. Structure comes from rules and from the green-bar shading. There are no shadows anywhere in the stylesheet, and pictures sit square to the columns.
 
 ### Named Rules
 
-**The Flat Sheet Rule.** Nothing printed on the sheet casts a shadow. Only an object laid on top of it may, and there is one.
+**The Flat Sheet Rule.** Nothing casts a shadow and nothing is tilted. A page that renders ink and rules should not imitate a physical object with CSS effects.
 
 ## Shapes
 
@@ -212,7 +230,7 @@ The head (`.head`) has the name at the left in Besley, then Resume and Portfolio
 
 ### Exhibit
 
-`.exhibit` is a project picture: a 1px ink border, a 0.4rem Print Mat, the image on white inside. `.exhibit--mark` is for a logo or icon and keeps it small on the paper. A `.work` row puts the picture beside the text (5 parts to 6); `work--feature` gives a screenshot the full width with the text under it.
+`.exhibit` is a project picture: a 1px ink border and a 0.4rem Print Mat. The image is blended with `mix-blend-mode: multiply`, so the white of a chart or screenshot takes the tone of the mat instead of sitting on it as a bright rectangle. The home-page photograph (`.portrait`) uses the same frame. `.exhibit--mark` is for a logo or icon and keeps it small on the paper. A `.work` row puts the picture beside the text (5 parts to 6); `work--feature` gives a screenshot the full width with the text under it. When a wide screenshot cannot be read on a phone, a `<picture>` element serves a tighter capture below 44rem.
 
 ### Motion
 
@@ -233,7 +251,7 @@ One moment, on the home page only, and only when the visitor has not asked for r
 ### Don't:
 
 - **Don't** set an amount in red.
-- **Don't** add cards, panels, rounded corners, gradients or drop shadows to anything printed on the sheet.
+- **Don't** add cards, panels, rounded corners, gradients, drop shadows or tilted elements.
 - **Don't** add a dark theme. The paper is the design.
 - **Don't** add a third typeface, or an icon font.
 - **Don't** use Column Red (`#c7432e`) for text: it does not have enough contrast on the paper.
