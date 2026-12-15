@@ -1,8 +1,9 @@
-/* Resume page only. Three small conveniences; the timeline works without this file.
-   1. On a wide screen, a role marked data-open-wide starts unfolded. On a phone
-      every role starts closed, so the whole line of roles is visible first.
-   2. The "Expand all" button opens or closes every role in its section.
-   3. Printing opens every role first, so nothing is hidden on paper. */
+/* Resume and portfolio pages. Three small conveniences; both pages work without this file.
+   1. Resume: on a wide screen, a role marked data-open-wide starts unfolded. On a
+      phone every role starts closed, so the whole line of roles is visible first.
+   2. Resume: the "Expand all" button opens or closes every role in its section.
+   3. Both: printing opens every role and every folded section first, so nothing
+      is hidden on paper. */
 (function () {
   if (window.matchMedia('(min-width: 46.01rem)').matches) {
     document.querySelectorAll('details[data-open-wide]').forEach(function (d) { d.open = true; });

@@ -31,6 +31,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -70,13 +71,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </div>
 
-    <section class="sec" aria-labelledby="ai">
-      <div class="sec__head"><h2 id="ai">Built with AI</h2></div>
+    <!-- Each section folds away when its heading is selected. Take "open" off a
+         <details class="fold"> to start that section closed. Keep the count next
+         to the heading in step with the number of projects. -->
+    <section class="sec sec--fold" aria-labelledby="ai">
+      <details class="fold" open>
+      <summary><h2 id="ai">Built with AI</h2> <span class="sec__hint">2 projects</span></summary>
       <!-- To add a project, copy one <article class="work"> block. -->
       <div class="works" data-line="ai">
 
         <article class="work">
           <figure class="exhibit">
+            <img class="exhibit__mark" src="/assets/img/monkiness.svg" alt="Monkiness icon: a monkey in a jester's hat." width="96" height="96">
             <img src="/assets/img/monkiness-fit-check.webp" alt="Monkiness showing a fit check on sample data: four requirements from a job posting, marked missing, partly met or met against the résumé." width="922" height="1202">
           </figure>
           <div class="work__text">
@@ -90,8 +96,43 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </article>
 
         <article class="work">
-          <figure class="exhibit exhibit--mark">
-            <img src="/assets/img/messor.svg" alt="Messor icon: a square of tiny ants walking between four pieces of food, around the letter M." width="128" height="128" loading="lazy">
+          <figure class="exhibit">
+            <!-- The ants walk; for a visitor who asked for less motion the still icon is shown. -->
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/messor.svg">
+              <img class="exhibit__mark" src="/assets/img/messor-marching.svg" alt="Messor icon: a square of tiny ants walking between four pieces of food, around the letter M." width="96" height="96">
+            </picture>
+            <!-- How Messor is put together, drawn here so the labels use the page's typeface.
+                 Coordinates are in a 420 by 580 grid; the colours are the icon's own. -->
+            <svg class="map" viewBox="0 0 420 580" role="img" aria-labelledby="messor-map-title messor-map-desc">
+              <title id="messor-map-title">How Messor is put together</title>
+              <desc id="messor-map-desc">A phone sends links, text and images to a private Telegram bot. Messor runs in one Docker container on a home server with no open ports. Each night it sends each item to a language model to classify and summarise, then files recipes in Mealie and notes in an Obsidian vault. The vault reaches the phone and the computer by folder sync, and a recap goes back to the phone.</desc>
+              <rect fill="#F3E8D2" x="10" y="208" width="400" height="292" rx="22"/>
+              <g class="map__line">
+                <path stroke="#3E8FC9" d="M50 46V130L210 290"/>
+                <path stroke="#5E9E6E" d="M210 290 370 130"/>
+                <path stroke="#D98A2B" d="M210 290 370 450"/>
+                <path stroke="#7B5EA7" d="M210 290 50 450V534"/>
+              </g>
+              <g class="map__stop">
+                <circle cx="50" cy="46" r="11"/>
+                <circle cx="50" cy="130" r="11"/>
+                <circle cx="370" cy="130" r="11"/>
+                <circle cx="50" cy="450" r="11"/>
+                <circle cx="370" cy="450" r="11"/>
+                <circle cx="50" cy="534" r="11"/>
+                <circle class="map__hub" cx="210" cy="290" r="27"/>
+                <path class="map__m" d="M197 303V277L210 293 223 277V303"/>
+              </g>
+              <text x="80" y="42"><tspan class="map__name">Phone</tspan><tspan class="map__sub" x="80" dy="20">sends links, text and images</tspan><tspan class="map__sub" x="80" dy="18">gets the nightly recap</tspan></text>
+              <text x="80" y="126"><tspan class="map__name">Telegram</tspan><tspan class="map__sub" x="80" dy="20">private bot</tspan></text>
+              <text x="340" y="126" text-anchor="end"><tspan class="map__name">Language model</tspan><tspan class="map__sub" x="340" dy="20">classifies, summarises</tspan></text>
+              <text x="28" y="278"><tspan class="map__name">Home server</tspan><tspan class="map__sub" x="28" dy="20">Docker on a NAS,</tspan><tspan class="map__sub" x="28" dy="18">no open ports</tspan></text>
+              <text x="252" y="278"><tspan class="map__name">Messor</tspan><tspan class="map__sub" x="252" dy="20">files everything</tspan><tspan class="map__sub" x="252" dy="18">each night</tspan></text>
+              <text x="80" y="446"><tspan class="map__name">Obsidian vault</tspan><tspan class="map__sub" x="80" dy="20">notes</tspan></text>
+              <text x="340" y="446" text-anchor="end"><tspan class="map__name">Mealie</tspan><tspan class="map__sub" x="340" dy="20">recipes</tspan></text>
+              <text x="80" y="530"><tspan class="map__name">Phone and computer</tspan><tspan class="map__sub" x="80" dy="20">Obsidian, by folder sync</tspan></text>
+            </svg>
           </figure>
           <div class="work__text">
             <h3>Messor</h3>
@@ -104,10 +145,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </article>
 
       </div>
+      </details>
     </section>
 
-    <section class="sec" aria-labelledby="ds">
-      <div class="sec__head"><h2 id="ds">Data Science</h2></div>
+    <section class="sec sec--fold" aria-labelledby="ds">
+      <details class="fold" open>
+      <summary><h2 id="ds">Data Science</h2> <span class="sec__hint">5 projects</span></summary>
       <div class="works" data-line="ds">
 
         <article class="work">
@@ -171,10 +214,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </article>
 
       </div>
+      </details>
     </section>
 
-    <section class="sec" aria-labelledby="pm">
-      <div class="sec__head"><h2 id="pm">Project Management &amp; Consulting</h2></div>
+    <section class="sec sec--fold" aria-labelledby="pm">
+      <details class="fold" open>
+      <summary><h2 id="pm">Project Management &amp; Consulting</h2> <span class="sec__hint">3 projects</span></summary>
       <div class="works" data-line="pm">
 
         <article class="work">
@@ -214,6 +259,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </article>
 
       </div>
+      </details>
     </section>
 
   </div>

@@ -114,8 +114,9 @@ components:
   roundel-open:
     backgroundColor: "{colors.ink}"
   exhibit-mark:
-    backgroundColor: "{colors.paper}"
-    rounded: "{rounded.radius}"
+    size: "6rem"
+  fold-plate-hover:
+    backgroundColor: "{colors.blue}"
   foot:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.paper}"
@@ -213,7 +214,7 @@ Plain rows (skills, certifications, volunteering) and the summary paragraph use 
 
 **The portfolio.** There is no date column. Each project is a row with a picture column (22rem in every section, set by `--exhibit` on `.works`) and a text column, 2.25rem apart, to the right of the rail.
 
-**Rhythm.** Sections are separated by a 2px ink rule and 3.5rem of space below their content. Stops have 1.15rem of padding above and below; plain rows 0.85rem; project rows about 2rem. A 1px hairline separates neighbouring entries and starts at the content edge, never crossing the rail.
+**Rhythm.** Sections are separated by a 2px ink rule and 3.5rem of space below their content. A folded portfolio section keeps only 1.5rem below its heading, so folded sections stack closely. Stops have 1.15rem of padding above and below; plain rows 0.85rem; project rows about 2rem. A 1px hairline separates neighbouring entries and starts at the content edge, never crossing the rail.
 
 **Breakpoints.**
 - **54rem and below:** the contact links in the head drop to their own row; the portrait shrinks to 11rem; each project row stacks, picture above text, with the picture at most 26rem wide.
@@ -233,7 +234,7 @@ Two lines in the stylesheet use shadow or gradient syntax to draw a flat mark, a
 
 ## Shapes
 
-- **Plates:** buttons, pictures, the portrait, the icon box and the skip link share one small corner radius (0.375rem, `--radius`). A sign plate is square on top, where it meets the rule, and rounded only at the bottom.
+- **Plates:** buttons, pictures, drawn diagrams, the portrait and the skip link share one small corner radius (0.375rem, `--radius`). A sign plate is square on top, where it meets the rule, and rounded only at the bottom.
 - **Roundels:** perfect circles, white inside, with a heavy ink ring. Standard size 1.5rem with a 0.3rem ring. The transfer roundel is 1rem with a 0.2rem ring. The home page has a large one beside the name (2.25rem, 0.4rem ring) and a standard one beside the buttons.
 - **The rail:** a square-ended bar, 0.75rem thick. On the first stop it begins at the roundel; on the last it ends at the roundel.
 - **Rules:** 2px in ink for structure, 1px in the rule colour between entries, a 0.25rem underline for the current page.
@@ -256,6 +257,9 @@ A year between employers (`<details class="stop stop--transfer">`). The rail bec
 ### Sign plate (section heading)
 Each section (`.sec`) starts with a 2px ink rule across the full width. The heading is a black plate with white text (body size, weight 700) hanging directly from that rule: its top edge touches the rule and only its bottom corners are rounded. This is deliberate; do not add space between the rule and the plate. A short hint (`.sec__hint`) and the Expand all button can sit on the same row.
 
+### The folding section
+On the portfolio each section folds away. The section is `<section class="sec sec--fold">` holding a native `<details class="fold" open>`; its `<summary>` is the heading row: the sign plate, a count in the hint style ("2 projects") and, at the far right, the same chevron the stops use. Selecting anywhere on the row closes or opens the section; the chevron points down when closed and up when open. On hover the plate turns blue, as a filled button does. Keyboard focus draws the blue outline around the plate, not the whole row. Sections start open; take `open` off to start one closed. It works without JavaScript.
+
 ### Enamel plate buttons
 - **Filled (`.btn`):** ink background, white text, 2px ink border, 0.375rem corners, padding 0.7rem by 1.2rem. Hover turns the fill and border blue. Used for the one main action in a group.
 - **Outlined (`.btn--quiet`):** white background, ink text, the same border. Hover fills it with wash. Used for the other actions.
@@ -263,10 +267,13 @@ Each section (`.sec`) starts with a 2px ink rule across the full width. The head
 - **Expand all (`.toggle-all`):** a smaller outlined plate (padding 0.3rem by 0.8rem, 0.9375rem type) pushed to the right end of the section head.
 
 ### The work row
-One project on the portfolio (`<article class="work">` inside `<div class="works">`). A roundel on the rail, then a picture column (`.exhibit`) and a text column. `data-line` on `.works` picks the colour: `ai` violet, `ds` teal, `pm` pink. Pictures have a 1px hairline border and small corners. The project name is at role size; when it is a link its underline is in the line colour. Labels inside the text ("Goal:", "Stack:") are weight 700, and the closing line (`.work__where`) is weight 700. A section with a single project shows the roundel without a rail.
+One project on the portfolio (`<article class="work">` inside `<div class="works">`). A roundel on the rail, then a picture column (`.exhibit`) and a text column. `data-line` on `.works` picks the colour: `ai` violet, `ds` teal, `pm` pink. Pictures have a 1px hairline border and small corners. The picture column may hold, from top to bottom, an app icon and then a picture or a drawn diagram. The project name is at role size; when it is a link its underline is in the line colour. Labels inside the text ("Goal:", "Stack:") are weight 700, and the closing line (`.work__where`) is weight 700. A section with a single project shows the roundel without a rail.
 
-### The icon box
-When a project has an app icon instead of a screenshot, use `.exhibit.exhibit--mark`: the icon is shown at 8rem, centred in a white box in 16:9 proportion, with the same 1px hairline frame and small corners as every other picture. The box is not tinted.
+### The app icon
+A project that has its own icon shows it above its picture: an `<img class="exhibit__mark">` as the first thing in the `.exhibit`, 6rem wide, with no frame, 1rem above the picture. The icon keeps its own shape and colours. An icon that moves (Messor's walking ants) sits in a `<picture>` whose first `<source>` gives the still version to visitors who asked for less motion.
+
+### The drawn diagram
+Where a project has no screen to show (Messor), the picture is a diagram drawn as inline SVG (`<svg class="map">`) in the same 1px frame. It borrows the page's own parts: thick round-ended lines, white roundels with an ink ring, a larger roundel for the hub, names at weight 750 and one or two short lines beneath in ink 2. Because it is inline, the labels are set in Sofia Sans. Its line colours and the cream ground of the home region (`#F3E8D2`) come from the project's icon and are written on the shapes themselves, not in the stylesheet; they are not site colours, so the diagram reads as that project's picture. It carries a `<title>` and a `<desc>` that say in words what it shows.
 
 ### Plain rows
 For content that is not on a line.
@@ -287,11 +294,11 @@ On the home page a blue rail runs down the left from the head rule to the foot, 
 On the 404 page the rail stops level with the heading and ends in a short ink bar across it (2.75rem by 0.75rem) instead of a roundel. There is no roundel beside the buttons.
 
 ### Behaviour
-- **Unfolding:** in browsers that support `interpolate-size`, a stop opens and closes with a 0.45s height animation and a short fade. In other browsers it opens instantly. Both work without JavaScript.
+- **Unfolding:** in browsers that support `interpolate-size`, a stop or a folding section opens and closes with a 0.45s height animation and a short fade. In other browsers it opens instantly. Both work without JavaScript.
 - **Starting state:** in the HTML every role is closed. On a wide screen the script opens the role marked `data-open-wide`. At 46rem and below it opens nothing, so the whole line of roles is visible first. Without JavaScript every role starts closed on any screen.
 - **Expand all / Collapse all:** the button is hidden in the HTML and shown by the script. It opens every role in its section, or closes them all if they are all open, and changes its label to match.
-- **Print:** the script opens every role before printing, and the print styles also force the content visible.
-- **Reduced motion:** when the visitor's system asks for less motion, every animation and transition is switched off.
+- **Print:** the script opens every role and every folded section before printing, and the print styles also force the content visible.
+- **Reduced motion:** when the visitor's system asks for less motion, every animation and transition is switched off, and the Messor icon is shown still.
 - **Easing:** one curve for all movement (`--ease`), fast at the start and slowing to a stop.
 
 ## Do's and Don'ts
@@ -304,7 +311,9 @@ On the 404 page the rail stops level with the heading and ends in a short ink ba
 - **Do** use one filled button per group for the main action and outlined buttons for the rest.
 - **Do** keep text to the 72-character measure and aligned to the content edge of the grid.
 - **Do** keep stops as native `<details>` elements so they work without JavaScript, and mark at most one role per page with `data-open-wide`.
-- **Do** use `.exhibit--mark` for an app icon so it is shown at its own size, not stretched to fill the picture column.
+- **Do** give an app icon the class `exhibit__mark` so it is shown at its own size above the picture, not stretched to fill the picture column.
+- **Do** keep the count beside a folding section's heading in step with the number of projects in it.
+- **Do** give a moving image a still version for visitors who asked for less motion.
 
 ### Don't:
 - **Don't** add a second typeface, italics or all-capitals labels.

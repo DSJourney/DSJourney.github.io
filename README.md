@@ -31,7 +31,7 @@ resume/portfolio.html   Redirect for the old address
 portfolio/index.html    Portfolio
 404.html                Page shown for a wrong address
 assets/css/site.css     The only stylesheet
-assets/js/site.js       "Expand all" and print helper for the resume page
+assets/js/site.js       "Expand all" on the resume; opens everything before printing
 assets/fonts/           Sofia Sans, hosted here (see OFL.txt)
 assets/img/             Photos, project images, icons, link-preview card
 favicon.svg             Browser tab icon
@@ -89,7 +89,11 @@ The experience section is a line of stops. Each role is one `<details class="sto
 
 ### Add a project to the portfolio
 
-In `portfolio/index.html`, copy one `<article class="work">` block inside the right section and change the link, image and text. Put the image in `assets/img/` and give the `<img>` its real `width` and `height`, plus an `alt` text that says what the picture shows. For a project with an icon instead of a picture, use `<figure class="exhibit exhibit--mark">`, as Messor does.
+In `portfolio/index.html`, copy one `<article class="work">` block inside the right section and change the link, image and text. Put the image in `assets/img/` and give the `<img>` its real `width` and `height`, plus an `alt` text that says what the picture shows. If the project has its own icon, put it first inside the `<figure class="exhibit">` as `<img class="exhibit__mark">`, as Monkiness and Messor do; it is shown small, above the picture.
+
+Each portfolio section folds away when its heading is selected. The number beside the heading ("2 projects") is plain text: change it when you add or remove a project. To start a section closed, take the word `open` off its `<details class="fold" open>`.
+
+The Messor picture is a diagram drawn in the page itself (the `<svg class="map">` block), not an image file. Its labels are ordinary text inside `<tspan>` tags and can be edited in place.
 
 The "Built with AI" section uses four labels per project: **Goal**, **AI in the product**, **AI in the build**, **Stack**. Keep each to what the project's own repository can back up.
 
