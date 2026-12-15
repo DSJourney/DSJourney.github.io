@@ -1,0 +1,410 @@
+/* ==========================================================================
+   Diego Losada Cavestany: site stylesheet ("The Line")
+   One file for every page. No build step: edit and reload.
+
+   1. Fonts
+   2. Tokens        <- colours, sizes and column widths live here
+   3. Base
+   4. Head and foot
+   5. Buttons
+   6. Home
+   7. Page title and sections
+   8. The line      <- the resume timeline: stops that unfold
+   9. Plain rows    <- certifications, volunteering, skills, project lists
+   10. Portfolio
+   11. Narrow screens
+   12. Motion and print
+   ========================================================================== */
+
+
+/* 1. Fonts ---------------------------------------------------------------- */
+
+@font-face {
+  font-family: "Sofia Sans";
+  src: url("/assets/fonts/sofia-sans-latin.woff2") format("woff2");
+  font-weight: 1 1000; font-style: normal; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Sofia Sans";
+  src: url("/assets/fonts/sofia-sans-latin-ext.woff2") format("woff2");
+  font-weight: 1 1000; font-style: normal; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+
+/* 2. Tokens --------------------------------------------------------------- */
+
+:root {
+  /* Ground and ink */
+  --paper: #ffffff;
+  --wash: #f0f3f7;        /* hover fill on outlined controls */
+  --ink: #12161c;
+  --ink-2: #48515f;       /* secondary text: places, hints */
+  --rule: #d5dae2;        /* hairline between entries */
+
+  /* Line colours on the resume. One per employer; see section 8. */
+  --blue: #0b57d0;
+  --red: #d7372b;
+  --amber: #f0a400;
+  --green: #0e8a54;
+  --slate: #6f7a8a;
+  /* Line colours on the portfolio. One per kind of work, in colours no
+     employer uses; see section 10. */
+  --violet: #6f3cc4;
+  --teal: #00869b;
+  --pink: #d0277f;
+
+  /* Type sizes */
+  --fs-display: clamp(2.75rem, 1.45rem + 4.6vw, 5.25rem);  /* name on the home page */
+  --fs-title: clamp(2.75rem, 1.9rem + 3vw, 4.25rem);       /* "Resume", "Portfolio" */
+  --fs-subtitle: 1.5rem;
+  --fs-role: 1.4375rem;    /* role on a stop, project name */
+  --fs-lede: 1.1875rem;
+  --fs-body: 1.125rem;
+  --fs-small: 1rem;
+
+  /* The line */
+  --rail: 0.75rem;         /* thickness of the coloured line */
+  --when: 10.75rem;        /* date column, left of the line */
+  --railcol: 3.75rem;      /* column the line runs in */
+  --markc: 2.05rem;        /* from the top of a stop to the centre of its roundel */
+
+  --measure: 72ch;
+  --radius: 0.375rem;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+
+/* 3. Base ----------------------------------------------------------------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+  font-family: "Sofia Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: var(--fs-body); line-height: 1.5;
+  color: var(--ink); background: var(--paper);
+  font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased;
+}
+main { flex: 1; }
+h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+button { font: inherit; color: inherit; }
+
+a { color: inherit; text-decoration-thickness: 0.09em; text-underline-offset: 0.2em; }
+a:hover { text-decoration-color: var(--blue); text-decoration-thickness: 0.16em; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 3px; }
+::selection { background: var(--blue); color: #fff; }
+
+.wrap { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3rem); }
+
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 10; padding: 0.6rem 1rem; background: var(--ink); color: #fff; border-radius: var(--radius); font-weight: 700; }
+.skip:focus { top: 1rem; }
+
+.note { font-weight: 500; color: var(--ink-2); }
+
+
+/* 4. Head and foot -------------------------------------------------------- */
+
+.head { border-bottom: 2px solid var(--ink); }
+.head__in { display: flex; align-items: center; flex-wrap: wrap; column-gap: 2.25rem; row-gap: 0.25rem; min-height: 4.5rem; padding-block: 0.75rem; }
+/* the house: back to the home page. Blue while you are on it. */
+.head__home { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; margin-left: -0.575rem; border-radius: var(--radius); transition: background-color 0.2s; }
+.head__home svg { width: 1.6rem; height: 1.6rem; }
+.head__home:hover { background: var(--wash); }
+.head__home[aria-current="page"] { color: var(--blue); }
+.head nav { margin-left: auto; }
+.head__nav { display: flex; gap: 1.75rem; font-weight: 700; }
+.head__nav a { display: block; padding-block: 0.55rem 0.3rem; border-bottom: 0.25rem solid transparent; text-decoration: none; }
+.head__nav a:hover { border-bottom-color: var(--rule); }
+.head__nav a[aria-current="page"] { border-bottom-color: var(--blue); }
+.head__contact { display: flex; gap: 1.25rem; font-size: var(--fs-small); color: var(--ink-2); }
+.head__contact a { text-decoration: none; }
+.head__contact a:hover { color: var(--ink); text-decoration: underline; }
+
+.foot { background: var(--ink); color: #fff; }
+.foot__in { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem 2rem; padding-block: 1.5rem; }
+.foot__links { display: flex; gap: 1.5rem; }
+.foot a:hover { text-decoration-color: #fff; }
+.foot :focus-visible { outline-color: #fff; }
+
+
+/* 5. Buttons: enamel plates ----------------------------------------------- */
+
+.btn {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  padding: 0.7rem 1.2rem; border: 2px solid var(--ink); border-radius: var(--radius);
+  background: var(--ink); color: #fff;
+  font-weight: 700; font-size: 1.0625rem; line-height: 1.2; text-decoration: none;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.btn:hover { background: var(--blue); border-color: var(--blue); }
+.btn--quiet { background: var(--paper); color: var(--ink); }
+.btn--quiet:hover { background: var(--wash); border-color: var(--ink); }
+.btn__icon { width: 1rem; height: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+
+/* 6. Home ----------------------------------------------------------------- */
+
+.home, .home > .wrap { display: flex; }
+.opening {
+  --railcol: 5rem; --top: clamp(3rem, 7vh, 5rem);
+  position: relative; flex: 1;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(2rem, 5vw, 4.5rem); align-items: start;
+  padding: var(--top) 0 clamp(4rem, 10vh, 7rem) var(--railcol);
+}
+/* the line itself, from the head rule down to the foot */
+.opening::before { content: ""; position: absolute; left: 0.75rem; top: 0; bottom: 0; width: var(--rail); background: var(--blue); transform-origin: top; }
+.opening h1 { position: relative; font-size: var(--fs-display); font-weight: 800; line-height: 0.98; letter-spacing: -0.025em; text-wrap: balance; }
+/* roundels on the line: a large one at the name, a small one at the buttons */
+.opening h1::before, .opening .actions::before { content: ""; position: absolute; border-radius: 50%; background: var(--paper); border: 0.4rem solid var(--ink); }
+.opening h1::before { width: 2.25rem; height: 2.25rem; left: calc(0.75rem + var(--rail) / 2 - 1.125rem - var(--railcol)); top: calc(0.49em - 1.125rem); }
+.opening .actions { position: relative; margin-top: 2.25rem; }
+.opening .actions::before { width: 1.5rem; height: 1.5rem; border-width: 0.3rem; left: calc(0.75rem + var(--rail) / 2 - 0.75rem - var(--railcol)); top: 0.875rem; }
+.subtitle { margin-top: 0.9rem; font-size: var(--fs-subtitle); font-weight: 700; line-height: 1.3; }
+.subtitle__place { display: block; margin-top: 0.15rem; font-size: 1.0625rem; font-weight: 500; color: var(--ink-2); }
+.lede { margin-top: 1.6rem; max-width: 62ch; font-size: var(--fs-lede); line-height: 1.55; }
+.portrait img { width: clamp(13rem, 24vw, 20rem); border-radius: var(--radius); }
+
+/* "Page not found": the line stops at the heading, with a bar across its end */
+.opening--end::before { bottom: auto; height: calc(var(--top) + var(--fs-display) * 0.49); }
+.opening--end h1::before { width: 2.75rem; height: 0.75rem; border: 0; border-radius: 0; background: var(--ink); left: calc(0.75rem + var(--rail) / 2 - 1.375rem - var(--railcol)); top: calc(0.49em - 0.375rem); }
+.opening--end .actions::before { content: none; }
+
+
+/* 7. Page title and sections ---------------------------------------------- */
+
+.title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem 2rem; padding-block: 3.25rem 2.5rem; }
+.title h1 { font-size: var(--fs-title); font-weight: 800; line-height: 1; letter-spacing: -0.025em; }
+.title .subtitle { font-size: var(--fs-lede); font-weight: 600; }
+
+.sec { border-top: 2px solid var(--ink); padding-bottom: 3.5rem; }
+.sec__head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-bottom: 1.5rem; }
+/* section heading: a black sign plate hanging from the rule */
+.sec h2 { background: var(--ink); color: #fff; font-size: var(--fs-body); font-weight: 700; line-height: 1.2; padding: 0.5rem 0.9rem 0.55rem; border-radius: 0 0 var(--radius) var(--radius); }
+.sec__hint { color: var(--ink-2); font-size: var(--fs-small); }
+.toggle-all { margin-left: auto; padding: 0.3rem 0.8rem; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--paper); font-weight: 700; font-size: 0.9375rem; cursor: pointer; }
+.toggle-all:hover { background: var(--wash); }
+[hidden] { display: none !important; }
+
+.indent { margin-left: calc(var(--when) + var(--railcol)); max-width: var(--measure); }
+
+
+/* 8. The line -------------------------------------------------------------
+   Each role is a <details class="stop">. The closed row shows dates, role and
+   company; clicking it unfolds .stop__body. data-line picks the colour.      */
+
+.stop { position: relative; --line: var(--slate); }
+.stop[data-line="meta"] { --line: var(--blue); }
+.stop[data-line="jcep"] { --line: var(--red); }
+.stop[data-line="beerket"] { --line: var(--amber); }
+.stop[data-line="edu"] { --line: var(--green); }
+
+/* the coloured rail beside this stop */
+.stop::before {
+  content: ""; position: absolute; top: 0; bottom: 0;
+  left: calc(var(--when) + (var(--railcol) - var(--rail)) / 2); width: var(--rail);
+  background: var(--line);
+}
+.line > .stop:first-child::before { top: var(--markc); }
+.line > .stop:last-child::before { bottom: auto; height: var(--markc); }
+/* a transfer: thin dotted rail, small roundel, does not unfold */
+.stop--transfer::before {
+  left: calc(var(--when) + (var(--railcol) - 0.25rem) / 2); width: 0;
+  background: none; border-left: 0.25rem dotted var(--ink);
+}
+/* hairline between stops */
+.stop::after { content: ""; position: absolute; top: 0; right: 0; left: calc(var(--when) + var(--railcol)); height: 1px; background: var(--rule); }
+.line > .stop:first-child::after { display: none; }
+
+.stop > summary, .stop__row {
+  position: relative;
+  display: grid; grid-template-columns: var(--when) var(--railcol) minmax(0, 1fr) 2.75rem; align-items: start;
+  padding-block: 1.15rem;
+}
+.stop > summary { list-style: none; cursor: pointer; border-radius: var(--radius); }
+.stop > summary::-webkit-details-marker { display: none; }
+.stop__when { grid-column: 1; grid-row: 1; text-align: right; padding: 0.3rem 0.35rem 0 0; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stop__what { grid-column: 3; grid-row: 1; }
+
+/* the roundel */
+.stop > summary::before, .stop__row::before {
+  content: ""; grid-column: 2; grid-row: 1; position: relative; z-index: 1; justify-self: center; margin-top: 0.15rem;
+  width: 1.5rem; height: 1.5rem; border-radius: 50%;
+  background: var(--paper); border: 0.3rem solid var(--ink);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), background-color 0.2s;
+}
+.stop--transfer .stop__row::before { width: 1rem; height: 1rem; margin-top: 0.4rem; border-width: 0.2rem; }
+.stop > summary:hover::before { transform: scale(1.18); }
+.stop[open] > summary::before { background: var(--ink); box-shadow: inset 0 0 0 0.2rem var(--paper); }
+
+.stop__role { display: block; font-size: var(--fs-role); font-weight: 750; line-height: 1.2; letter-spacing: -0.008em; text-wrap: balance; }
+.stop--transfer .stop__role { font-size: var(--fs-body); font-weight: 700; }
+.stop__org { display: block; margin-top: 0.2rem; font-weight: 500; }
+.stop__place { color: var(--ink-2); }
+.stop__place::before { content: "· "; }
+.stop > summary:hover .stop__role { text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 0.14em; text-underline-offset: 0.2em; }
+
+/* the chevron */
+.stop > summary::after {
+  content: ""; grid-column: 4; grid-row: 1; justify-self: end; margin-top: 0.1rem; width: 2rem; height: 2rem;
+  background: var(--ink);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 13l7 7 7-7'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 13l7 7 7-7'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform 0.35s var(--ease);
+}
+.stop[open] > summary::after { transform: rotate(180deg); }
+
+.stop__body { padding: 0.1rem 2.75rem 1.9rem calc(var(--when) + var(--railcol)); max-width: calc(var(--when) + var(--railcol) + var(--measure)); }
+.lines li { position: relative; padding-left: 1.2rem; }
+.lines li + li { margin-top: 0.7rem; }
+.lines li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 0.5rem; height: 0.2rem; background: var(--line); }
+.lines strong { font-weight: 750; }
+.dated li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); }
+.dated li + li { margin-top: 0.4rem; }
+.dated span { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+
+/* 9. Plain rows ----------------------------------------------------------- */
+
+.pairs > div { display: grid; grid-template-columns: calc(var(--when) + var(--railcol)) minmax(0, 1fr); padding: 0.85rem 0; }
+.pairs > div + div { border-top: 1px solid var(--rule); }
+.pairs > div:first-child { padding-top: 0; }
+.pairs dt { font-weight: 700; padding-right: 1.5rem; line-height: 1.3; padding-top: 0.1rem; }
+.pairs dd { max-width: var(--measure); }
+.plain li + li { margin-top: 0.3rem; }
+
+.item { display: grid; grid-template-columns: var(--when) var(--railcol) minmax(0, 1fr); padding: 0.85rem 0; }
+.item + .item { border-top: 1px solid var(--rule); }
+.item:first-child { padding-top: 0; }
+.item__when { text-align: right; padding-right: 0.35rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.item__what { grid-column: 3; max-width: var(--measure); }
+.item h3 { font-size: var(--fs-role); font-weight: 750; line-height: 1.3; letter-spacing: -0.008em; }
+.item__org { font-weight: 500; }
+.item__org + p { margin-top: 0.45rem; }
+
+
+/* 10. Portfolio -----------------------------------------------------------
+   Each project is an <article class="work"> on a line. The section's
+   data-line picks the colour.                                               */
+
+.works { --when: 0rem; --line: var(--slate); --exhibit: 22rem; }   /* --exhibit: width of the picture column */
+.works[data-line="ai"] { --line: var(--violet); }
+.works[data-line="ds"] { --line: var(--teal); }
+.works[data-line="pm"] { --line: var(--pink); }
+
+.work {
+  position: relative;
+  display: grid; grid-template-columns: minmax(0, var(--exhibit)) minmax(0, 1fr); column-gap: 2.25rem; row-gap: 1.25rem; align-items: start;
+  padding: 2rem 0 2.25rem var(--railcol);
+  background: linear-gradient(var(--rule), var(--rule)) no-repeat var(--railcol) 0 / 100% 1px;
+}
+.works > .work:first-child { background: none; padding-top: 0.5rem; --markc: 1.4rem; }
+.work::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc((var(--railcol) - var(--rail)) / 2); width: var(--rail); background: var(--line); }
+.works > .work:first-child::before { top: var(--markc); }
+.works > .work:last-child::before { bottom: auto; height: calc(var(--markc) + 0.85rem); }
+.works > .work:only-child::before { display: none; }
+.work::after {
+  content: ""; position: absolute; left: calc(var(--railcol) / 2 - 0.75rem); top: calc(var(--markc) + 0.1rem);
+  width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--paper); border: 0.3rem solid var(--ink);
+}
+.works > .work:first-child::after { top: calc(var(--markc) - 0.75rem); }
+
+.exhibit img { width: 100%; border: 1px solid var(--rule); border-radius: var(--radius); }
+/* an app icon instead of a picture: shown at its own size inside the same frame */
+.exhibit--mark { display: grid; place-items: center; aspect-ratio: 16 / 9; border: 1px solid var(--rule); border-radius: var(--radius); }
+.exhibit--mark img { width: 8rem; border: 0; }
+.work h3 { font-size: var(--fs-role); font-weight: 750; line-height: 1.2; letter-spacing: -0.008em; }
+.work h3 a { text-decoration-color: var(--line); text-decoration-thickness: 0.12em; }
+.work__text { max-width: var(--measure); }
+.work__text p { margin-top: 0.65rem; }
+.work__text b { font-weight: 700; }
+.work__where { font-weight: 700; }
+
+
+/* 11. Narrow screens ------------------------------------------------------ */
+
+@media (max-width: 54rem) {
+  .head__contact { width: 100%; padding-bottom: 0.25rem; }
+  .portrait img { width: 11rem; }
+  .work { grid-template-columns: minmax(0, 1fr); }
+  .exhibit { max-width: 26rem; }
+}
+
+@media (max-width: 46rem) {
+  :root { --when: 0rem; --railcol: 2.5rem; --rail: 0.625rem; --markc: 1.95rem; --fs-body: 1.0625rem; --fs-lede: 1.0625rem; --fs-subtitle: 1.3125rem; --fs-role: 1.1875rem; }
+
+  .opening { --railcol: 2.75rem; --top: 2.25rem; grid-template-columns: minmax(0, 1fr); padding-bottom: 3.5rem; }
+  .opening::before { left: 0.25rem; }
+  .opening h1::before { left: calc(0.25rem + var(--rail) / 2 - 0.9rem - var(--railcol)); width: 1.8rem; height: 1.8rem; border-width: 0.34rem; top: calc(0.49em - 0.9rem); }
+  .opening .actions::before { left: calc(0.25rem + var(--rail) / 2 - 0.65rem - var(--railcol)); width: 1.3rem; height: 1.3rem; }
+  .portrait { order: -1; margin-bottom: 1.5rem; }
+  .portrait img { width: 8.5rem; }
+  .opening--end h1::before { width: 2.25rem; height: 0.625rem; border: 0; left: calc(0.25rem + var(--rail) / 2 - 1.125rem - var(--railcol)); top: calc(0.49em - 0.3125rem); }
+  .title { padding-block: 2.25rem 1.75rem; }
+  .foot__in { justify-content: flex-start; }
+
+  .indent { margin-left: 0; }
+  .pairs > div { grid-template-columns: minmax(0, 1fr); }
+  .pairs dt { margin-bottom: 0.2rem; }
+  .item { grid-template-columns: minmax(0, 1fr); }
+  .item__when { text-align: left; }
+  .item__when:empty { display: none; }
+  .item__what { grid-column: 1; }
+
+  /* the line moves to the left edge; dates sit above the role */
+  .stop > summary, .stop__row { grid-template-columns: var(--railcol) minmax(0, 1fr) 2.25rem; padding-block: 1rem; }
+  .stop__when { grid-column: 2; grid-row: 1; text-align: left; padding: 0.25rem 0 0.15rem; font-size: 0.9375rem; white-space: normal; }
+  .stop__what { grid-column: 2; grid-row: 2; }
+  .stop > summary::before, .stop__row::before { grid-column: 1; grid-row: 1 / span 2; justify-self: start; margin-top: 0.2rem; }
+  .stop--transfer .stop__row::before { margin-left: 0.25rem; }
+  .stop > summary::after { grid-column: 3; grid-row: 1 / span 2; margin-top: 1.2rem; width: 1.75rem; height: 1.75rem; }
+  .stop::before { left: calc(0.75rem - var(--rail) / 2); }
+  .stop--transfer::before { left: 0.625rem; }
+  .stop::after { left: var(--railcol); }
+  .stop__place { display: block; }
+  .stop__place::before { content: none; }
+  .stop__body { padding: 0 0 1.5rem var(--railcol); }
+
+  .work { padding-left: var(--railcol); }
+  .work::before { left: calc(0.75rem - var(--rail) / 2); }
+  .work::after { left: 0; }
+}
+
+
+/* 12. Motion and print ---------------------------------------------------- */
+
+/* the unfold: the stop opens in place while the line keeps running */
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+  .stop::details-content { block-size: 0; overflow-y: clip; opacity: 0; transition: block-size 0.45s var(--ease), opacity 0.3s ease, content-visibility 0.45s allow-discrete; }
+  .stop[open]::details-content { block-size: auto; opacity: 1; }
+}
+
+/* home: the line draws down from the head, then the roundels land */
+@media (prefers-reduced-motion: no-preference) {
+  .opening::before { animation: draw 0.9s var(--ease) both; }
+  .opening h1::before { animation: land 0.5s var(--ease) 0.25s both; }
+  .opening .actions::before { animation: land 0.5s var(--ease) 0.55s both; }
+}
+@keyframes draw { from { transform: scaleY(0); } }
+@keyframes land { from { transform: scale(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+@media print {
+  :root { --fs-body: 11pt; --fs-lede: 11pt; --fs-role: 13pt; }
+  body { display: block; }
+  .skip, .head, .actions, .toggle-all, .sec__hint, .foot, .stop > summary::after { display: none; }
+  .title { padding-block: 1rem; }
+  .sec { padding-bottom: 1.25rem; break-inside: auto; }
+  .stop > summary, .item, .pairs > div, .work { break-inside: avoid; }
+  .stop::details-content { content-visibility: visible; block-size: auto; opacity: 1; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
