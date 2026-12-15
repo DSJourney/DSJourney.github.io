@@ -212,7 +212,7 @@ a:hover { text-decoration-color: var(--blue); text-decoration-thickness: 0.16em;
 }
 .line > .stop:first-child::before { top: var(--markc); }
 .line > .stop:last-child::before { bottom: auto; height: var(--markc); }
-/* a transfer: thin dotted rail, small roundel, does not unfold */
+/* a transfer: a year between employers. Thin dotted rail, small roundel. */
 .stop--transfer::before {
   left: calc(var(--when) + (var(--railcol) - 0.25rem) / 2); width: 0;
   background: none; border-left: 0.25rem dotted var(--ink);
@@ -238,9 +238,10 @@ a:hover { text-decoration-color: var(--blue); text-decoration-thickness: 0.16em;
   background: var(--paper); border: 0.3rem solid var(--ink);
   transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), background-color 0.2s;
 }
-.stop--transfer .stop__row::before { width: 1rem; height: 1rem; margin-top: 0.4rem; border-width: 0.2rem; }
+.stop--transfer > summary::before, .stop--transfer .stop__row::before { width: 1rem; height: 1rem; margin-top: 0.4rem; border-width: 0.2rem; }
 .stop > summary:hover::before { transform: scale(1.18); }
 .stop[open] > summary::before { background: var(--ink); box-shadow: inset 0 0 0 0.2rem var(--paper); }
+.stop--transfer[open] > summary::before { box-shadow: inset 0 0 0 0.13rem var(--paper); }
 
 .stop__role { display: block; font-size: var(--fs-role); font-weight: 750; line-height: 1.2; letter-spacing: -0.008em; text-wrap: balance; }
 .stop--transfer .stop__role { font-size: var(--fs-body); font-weight: 700; }
@@ -361,7 +362,7 @@ a:hover { text-decoration-color: var(--blue); text-decoration-thickness: 0.16em;
   .stop__when { grid-column: 2; grid-row: 1; text-align: left; padding: 0.25rem 0 0.15rem; font-size: 0.9375rem; white-space: normal; }
   .stop__what { grid-column: 2; grid-row: 2; }
   .stop > summary::before, .stop__row::before { grid-column: 1; grid-row: 1 / span 2; justify-self: start; margin-top: 0.2rem; }
-  .stop--transfer .stop__row::before { margin-left: 0.25rem; }
+  .stop--transfer > summary::before, .stop--transfer .stop__row::before { margin-left: 0.25rem; }
   .stop > summary::after { grid-column: 3; grid-row: 1 / span 2; margin-top: 1.2rem; width: 1.75rem; height: 1.75rem; }
   .stop::before { left: calc(0.75rem - var(--rail) / 2); }
   .stop--transfer::before { left: 0.625rem; }

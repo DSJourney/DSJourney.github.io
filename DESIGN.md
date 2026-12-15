@@ -251,7 +251,7 @@ One role on the resume. It is a native `<details class="stop">`, so it opens and
 - **Focus:** the blue outline around the whole row.
 
 ### The transfer stop
-A year that is not a job (`.stop.stop--transfer`, a plain `<div>` with `.stop__row`). The rail becomes a thin dotted ink line (0.25rem), the roundel is small, the text is at body size in weight 700, there is no chevron and it does not unfold.
+A year between employers (`<details class="stop stop--transfer">`). The rail becomes a thin dotted ink line (0.25rem), the roundel is small and the title is at body size in weight 700. It unfolds like a role, but to a short paragraph that explains the year, not to a list of achievements. For a year that needs no explanation, a plain `<div class="stop stop--transfer">` with `.stop__row` inside shows the same row without a chevron.
 
 ### Sign plate (section heading)
 Each section (`.sec`) starts with a 2px ink rule across the full width. The heading is a black plate with white text (body size, weight 700) hanging directly from that rule: its top edge touches the rule and only its bottom corners are rounded. This is deliberate; do not add space between the rule and the plate. A short hint (`.sec__hint`) and the Expand all button can sit on the same row.
@@ -314,5 +314,5 @@ On the 404 page the rail stops level with the heading and ends in a short ink ba
 - **Don't** use a line colour for text or for a filled area.
 - **Don't** use wash for anything but a hover fill: not as a page, section or panel background.
 - **Don't** open several roles by default, and don't open any by default on a phone.
-- **Don't** make a transfer stop unfold or give it a chevron.
+- **Don't** give a transfer stop a thick coloured rail, a full-size roundel or a bullet list: it is a year between employers, not a role.
 - **Don't** add small label lines above headings; the sign plate is the only section label.
