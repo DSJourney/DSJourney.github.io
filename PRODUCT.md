@@ -36,7 +36,7 @@ Static HTML and CSS served by GitHub Pages from the root of the `master` branch.
 - Confirmed by the owner: the resume's experience is a timeline on the left. Each entry shows dates, role and company, and unfolds on click to show the detail.
 - Confirmed by the owner: no phone number anywhere, and one contact email on every page.
 - Confirmed by the owner: the head shows a home icon instead of the name, and the foot carries only the contact links, so the name is not repeated.
-- Confirmed by the owner: on the resume, Experience comes straight after the summary and Core Competencies follows it. The 2020 entry (PMP and the Data Science Career Track) stays on the timeline so the year is accounted for.
+- Confirmed by the owner: on the resume, Experience comes straight after the summary and Core Competencies follows it. The 2020 entry (PMP and the Data Science Career Track) stays on the timeline so the year is accounted for, and unfolds to a short note: the move to the United States, the wait for work authorization, and the month at Lucid Motors before Meta. The PDF keeps 2020 under certifications only, for space; the two are meant to differ here.
 - The resume PDF is the source of truth for everything it covers, except for wording the owner has approved for the site ahead of the PDF (December 2026: the manager-vacancy sentence and the two Beerket changes). The web resume also keeps earlier roles, coursework and volunteering from the previous version of the site, word for word. Do not add claims that are in neither.
 
 ## Brand Commitments
