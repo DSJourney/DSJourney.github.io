@@ -43,7 +43,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <header class="head">
   <div class="wrap head__in">
-    <a class="head__name" href="/">Diego Losada</a>
+    <!-- The house takes you back to the home page. -->
+    <a class="head__home" href="/" aria-label="Home" title="Home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.75V20h13V9.75"/><path d="M10 20v-5.5h4V20"/></svg>
+    </a>
     <nav aria-label="Main">
       <ul class="head__nav">
         <li><a href="/resume/" aria-current="page">Resume</a></li>
@@ -80,16 +83,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="indent">Data Science and Analytics leader with 7 years of experience building org-wide measurement platforms, leading blended FTE and vendor teams, and advising VP leadership. Unlocked $15M+ in efficiency, built single-source-of-truth systems for a $3B vendor portfolio and 40K+ global workforce, and scaled GenAI self-serve analytics. Combines Big Tech analytical rigor with the resourcefulness, execution speed, and P&amp;L accountability of a startup Co-Founder &amp; CFO and PMP-certified program leader.</p>
     </section>
 
-    <section class="sec" aria-labelledby="skills">
-      <div class="sec__head"><h2 id="skills">Core Competencies &amp; Technical Stack</h2></div>
-      <dl class="pairs">
-        <div><dt>Leadership &amp; Strategy</dt><dd>Analytics Strategy, VP Advisory, Team Leadership &amp; Management, Cross-Functional Planning, Metrics Design &amp; Governance, Financial Planning &amp; P&amp;L Management</dd></div>
-        <div><dt>Analytics, AI &amp; Modeling</dt><dd>Experimental Design &amp; A/B Testing, Statistical Inference &amp; Hypothesis Testing, Exploratory Data Analysis, Root-Cause Analysis, LLM Evaluation &amp; AI Agent Development, Forecasting &amp; Workforce Optimization, Model Validation</dd></div>
-        <div><dt>Technical Stack</dt><dd>Python (pandas, scikit-learn, statsmodels, scipy), SQL (Presto, PostgreSQL), Tableau, ETL &amp; Data Pipelines, Automated SFTP Externalization, NoSQL (MongoDB)</dd></div>
-        <div><dt>Languages</dt><dd>English (Fluent), Spanish/Catalan (Native), French (Intermediate)</dd></div>
-      </dl>
-    </section>
-
     <!-- ========================= EXPERIENCE ========================= -->
     <section class="sec sec--line" aria-labelledby="experience">
       <div class="sec__head">
@@ -117,7 +110,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <ul class="lines">
               <li><strong>Global Vendor Scorecard ($3B Portfolio):</strong> Designed and launched the first vendor scorecard across 26 business lines and 5 pillars; solved cross-business-line comparability from scratch and drove leadership buy-in to deploy 18 scorecards live.</li>
               <li><strong>Executive Data Room &amp; VP Advisory:</strong> Architected an automated reporting platform serving as the single source of truth for 40K+ workforce capacity and ~$1B OpEx transformation across executive views; presented directly to VP leadership.</li>
-              <li><strong>Team Direction &amp; Interim Leadership:</strong> Set analytical methodology for 5–6 Data Scientists and ICs, led onboarding and roadmap creation during a manager-less period, and served as SME for a team of 20+ contractors.</li>
+              <li><strong>Team Direction &amp; Interim Leadership:</strong> Set analytical methodology for 5–6 Data Scientists and ICs and served as SME for a team of 20+ contractors. Covered a three-month manager vacancy for a three-person team: onboarded new members, kept priorities on track and built the half-year roadmap with the incoming manager.</li>
               <li><strong>GenAI Self-Serve Analytics:</strong> Built a privacy-first internal AI Analyst skill and co-authored Analytics Agent workflows adopted across teams, enabling stakeholder self-service and multiplying analytical leverage.</li>
               <li><strong>Proactive Waste Elimination &amp; Routing Optimization:</strong> Originated ~$7M in annualized waste elimination, $2.8M in routing savings, and a 56% weekly OpEx waste reduction through proactive root-cause diagnostics.</li>
               <li><strong>Metric Governance &amp; Data Externalization:</strong> Established a centralized semantic layer reconciling 55K weekly work hours across teams; secured alignment to replace heavy vendor Tableau dashboards with automated SFTP extracts, defining the 2026 roadmap.</li>
@@ -179,7 +172,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </summary>
           <div class="stop__body">
             <ul class="lines">
-              <li>Co-founded and ran a craft-beverage venture for 5 years. Led the exit, selling the business to a Mahou-San Miguel partner at roughly 4x the local market average.</li>
+              <li>Co-founded and ran a craft-beverage venture for 5 years, managing two direct reports. Led the exit, selling the business to a Mahou-San Miguel partner at about four times the usual transfer price for comparable licensed premises, reflecting the assets built beyond the licenses.</li>
               <li>Owned full P&amp;L, balance sheet, cash-flow forecasting, inventory/sales modeling, pricing strategy, and e-commerce A/B testing to drive margin expansion and customer acquisition.</li>
             </ul>
           </div>
@@ -242,6 +235,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </details>
 
       </div>
+    </section>
+
+    <section class="sec" aria-labelledby="skills">
+      <div class="sec__head"><h2 id="skills">Core Competencies &amp; Technical Stack</h2></div>
+      <dl class="pairs">
+        <div><dt>Leadership &amp; Strategy</dt><dd>Analytics Strategy, VP Advisory, Team Leadership &amp; Management, Cross-Functional Planning, Metrics Design &amp; Governance, Financial Planning &amp; P&amp;L Management</dd></div>
+        <div><dt>Analytics, AI &amp; Modeling</dt><dd>Experimental Design &amp; A/B Testing, Statistical Inference &amp; Hypothesis Testing, Exploratory Data Analysis, Root-Cause Analysis, LLM Evaluation &amp; AI Agent Development, Forecasting &amp; Workforce Optimization, Model Validation</dd></div>
+        <div><dt>Technical Stack</dt><dd>Python (pandas, scikit-learn, statsmodels, scipy), SQL (Presto, PostgreSQL), Tableau, ETL &amp; Data Pipelines, Automated SFTP Externalization, NoSQL (MongoDB)</dd></div>
+        <div><dt>Languages</dt><dd>English (Fluent), Spanish/Catalan (Native), French (Intermediate)</dd></div>
+      </dl>
     </section>
 
     <!-- ========================= EDUCATION ========================== -->
@@ -362,7 +365,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <footer class="foot">
   <div class="wrap foot__in">
-    <p class="foot__name">Diego Losada Cavestany</p>
     <ul class="foot__links">
       <li><a href="mailto:diegolcavestany@gmail.com">Email</a></li>
       <li><a href="https://github.com/DSJourney" target="_blank" rel="noopener">GitHub</a></li>

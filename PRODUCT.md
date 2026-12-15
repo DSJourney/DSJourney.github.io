@@ -35,11 +35,13 @@ Static HTML and CSS served by GitHub Pages from the root of the `master` branch.
 - Confirmed by the owner: the home page shows only the name, title, summary, the three actions and the portrait.
 - Confirmed by the owner: the resume's experience is a timeline on the left. Each entry shows dates, role and company, and unfolds on click to show the detail.
 - Confirmed by the owner: no phone number anywhere, and one contact email on every page.
-- The resume PDF is the source of truth for everything it covers. The web resume also keeps earlier roles, coursework and volunteering from the previous version of the site, word for word. Do not add claims that are in neither.
+- Confirmed by the owner: the head shows a home icon instead of the name, and the foot carries only the contact links, so the name is not repeated.
+- Confirmed by the owner: on the resume, Experience comes straight after the summary and Core Competencies follows it. The 2020 entry (PMP and the Data Science Career Track) stays on the timeline so the year is accounted for.
+- The resume PDF is the source of truth for everything it covers, except for wording the owner has approved for the site ahead of the PDF (December 2026: the manager-vacancy sentence and the two Beerket changes). The web resume also keeps earlier roles, coursework and volunteering from the previous version of the site, word for word. Do not add claims that are in neither.
 
 ## Brand Commitments
 
-None recorded. The name shown is "Diego Losada".
+None recorded. The full name, "Diego Losada Cavestany", appears once per page: as the heading on the home page and in the line under the title on the resume and portfolio.
 
 ## Evidence on Hand
 

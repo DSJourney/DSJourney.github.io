@@ -39,11 +39,6 @@ typography:
     fontWeight: 750
     lineHeight: 1.2
     letterSpacing: "-0.008em"
-  wordmark:
-    fontFamily: "Sofia Sans, system-ui, -apple-system, Segoe UI, sans-serif"
-    fontSize: "1.3125rem"
-    fontWeight: 800
-    letterSpacing: "-0.01em"
   lede:
     fontFamily: "Sofia Sans, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "1.1875rem"
@@ -154,7 +149,7 @@ The site is not a developer-portfolio template: no dark hero, no greeting banner
 A white sheet, near-black ink, and a small set of saturated map colours that each mean one thing.
 
 ### Primary
-- **Blue** (`--blue`, #0b57d0): the Meta line on the resume, and the site's one accent. As accent it is the ring of the wordmark roundel, the underline under the current page in the navigation, the focus outline, the underline that appears when a link is hovered, the hover fill of the filled button, the text selection colour, and the rail on the home page and the 404 page.
+- **Blue** (`--blue`, #0b57d0): the Meta line on the resume, and the site's one accent. As accent it is the home icon while you are on the home page, the underline under the current page in the navigation, the focus outline, the underline that appears when a link is hovered, the hover fill of the filled button, the text selection colour, and the rail on the home page and the 404 page.
 
 ### Secondary: resume lines (one per employer)
 - **Red** (`--red`, #d7372b): JCEP.
@@ -194,7 +189,6 @@ Weights in use: 400 (running text, which is the default because the stylesheet s
 - **Title** (`--fs-title`, 800, 2.75rem growing to 4.25rem, line-height 1, tracking -0.025em): "Resume" and "Portfolio".
 - **Subtitle** (`--fs-subtitle`, 700, 1.5rem, line-height 1.3): the job title under the name. Under a page title the same line is set smaller (lede size, weight 600).
 - **Role** (`--fs-role`, 750, 1.4375rem, line-height 1.2, tracking -0.008em): the role on a stop, a project name, a certification name.
-- **Wordmark** (800, 1.3125rem, tracking -0.01em): the name in the head.
 - **Lede** (`--fs-lede`, 400, 1.1875rem, line-height 1.55, at most 62 characters wide on the home page): the summary on the home page.
 - **Body** (`--fs-body`, 400, 1.125rem, line-height 1.5, at most 72 characters wide through `--measure`): all running text. Sign plates use this size at weight 700.
 - **Button** (700, 1.0625rem, line-height 1.2): both button kinds. The place under the home subtitle is also 1.0625rem, at weight 500.
@@ -224,7 +218,7 @@ Plain rows (skills, certifications, volunteering) and the summary paragraph use 
 **Breakpoints.**
 - **54rem and below:** the contact links in the head drop to their own row; the portrait shrinks to 11rem; each project row stacks, picture above text, with the picture at most 26rem wide.
 - **46rem and below (phone):** the date column disappears (`--when` becomes 0), the rail column narrows to 2.5rem and the rail to 0.625rem, so the line runs down the left edge. Dates move above the role in smaller type and the place drops to its own line. Plain rows stack, label above text. The home page becomes one column with a small portrait (8.5rem) on top and a 2.75rem rail column. Type steps down: body and lede 1.0625rem, subtitle 1.3125rem, role 1.1875rem. Every role starts closed.
-- **Print:** navigation, contact links, buttons, the hint, chevrons and the foot are hidden; type is set in points (body 11pt, role 13pt); every role is open; colours print as shown; entries avoid breaking across pages.
+- **Print:** the head, buttons, the hint, chevrons and the foot are hidden; type is set in points (body 11pt, role 13pt); every role is open; colours print as shown; entries avoid breaking across pages.
 
 ## Elevation & Depth
 
@@ -281,10 +275,10 @@ For content that is not on a line.
 - **`.indent`:** a single paragraph starting at the content edge.
 
 ### The head
-The same on every page: the wordmark at the left (a small blue-ringed roundel, then the name in weight 800), the navigation and the contact links at the right, and a 2px ink rule beneath. The current page has a 0.25rem blue underline; other navigation links get a grey one on hover. Contact links are smaller and in ink 2.
+The same on every page: a home icon at the left (a drawn house in the same stroke as the other icons, in a 2.75rem square so it is easy to tap; blue on the home page, ink elsewhere, with a wash fill on hover), the navigation and the contact links at the right, and a 2px ink rule beneath. The name is not in the head: it appears once per page, in the page's own heading or the line under it. The current page has a 0.25rem blue underline; other navigation links get a grey one on hover. Contact links are smaller and in ink 2.
 
 ### The foot
-A full-width black band with white text: the name at the left, the contact links at the right.
+A full-width black band with white text: the contact links only, at the right (at the left on a phone).
 
 ### The home rail
 On the home page a blue rail runs down the left from the head rule to the foot, with a large roundel beside the name and a standard one beside the buttons. On load the rail draws downwards and the roundels land after it.

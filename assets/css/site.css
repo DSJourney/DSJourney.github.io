@@ -111,8 +111,11 @@ a:hover { text-decoration-color: var(--blue); text-decoration-thickness: 0.16em;
 
 .head { border-bottom: 2px solid var(--ink); }
 .head__in { display: flex; align-items: center; flex-wrap: wrap; column-gap: 2.25rem; row-gap: 0.25rem; min-height: 4.5rem; padding-block: 0.75rem; }
-.head__name { display: inline-flex; align-items: center; gap: 0.65rem; font-weight: 800; font-size: 1.3125rem; letter-spacing: -0.01em; text-decoration: none; }
-.head__name::before { content: ""; width: 1.15rem; height: 1.15rem; border-radius: 50%; border: 0.3rem solid var(--blue); }
+/* the house: back to the home page. Blue while you are on it. */
+.head__home { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; margin-left: -0.575rem; border-radius: var(--radius); transition: background-color 0.2s; }
+.head__home svg { width: 1.6rem; height: 1.6rem; }
+.head__home:hover { background: var(--wash); }
+.head__home[aria-current="page"] { color: var(--blue); }
 .head nav { margin-left: auto; }
 .head__nav { display: flex; gap: 1.75rem; font-weight: 700; }
 .head__nav a { display: block; padding-block: 0.55rem 0.3rem; border-bottom: 0.25rem solid transparent; text-decoration: none; }
@@ -123,8 +126,7 @@ a:hover { text-decoration-color: var(--blue); text-decoration-thickness: 0.16em;
 .head__contact a:hover { color: var(--ink); text-decoration: underline; }
 
 .foot { background: var(--ink); color: #fff; }
-.foot__in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1.5rem; }
-.foot__name { font-weight: 700; }
+.foot__in { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem 2rem; padding-block: 1.5rem; }
 .foot__links { display: flex; gap: 1.5rem; }
 .foot a:hover { text-decoration-color: #fff; }
 .foot :focus-visible { outline-color: #fff; }
@@ -344,6 +346,7 @@ a:hover { text-decoration-color: var(--blue); text-decoration-thickness: 0.16em;
   .portrait img { width: 8.5rem; }
   .opening--end h1::before { width: 2.25rem; height: 0.625rem; border: 0; left: calc(0.25rem + var(--rail) / 2 - 1.125rem - var(--railcol)); top: calc(0.49em - 0.3125rem); }
   .title { padding-block: 2.25rem 1.75rem; }
+  .foot__in { justify-content: flex-start; }
 
   .indent { margin-left: 0; }
   .pairs > div { grid-template-columns: minmax(0, 1fr); }
@@ -398,8 +401,7 @@ a:hover { text-decoration-color: var(--blue); text-decoration-thickness: 0.16em;
 @media print {
   :root { --fs-body: 11pt; --fs-lede: 11pt; --fs-role: 13pt; }
   body { display: block; }
-  .skip, .head nav, .head__contact, .actions, .toggle-all, .sec__hint, .foot, .stop > summary::after { display: none; }
-  .head { border-bottom-width: 1px; }
+  .skip, .head, .actions, .toggle-all, .sec__hint, .foot, .stop > summary::after { display: none; }
   .title { padding-block: 1rem; }
   .sec { padding-bottom: 1.25rem; break-inside: auto; }
   .stop > summary, .item, .pairs > div, .work { break-inside: avoid; }
