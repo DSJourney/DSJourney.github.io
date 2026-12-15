@@ -191,6 +191,19 @@ a:hover { text-decoration-color: var(--blue); text-decoration-thickness: 0.16em;
 .toggle-all:hover { background: var(--wash); }
 [hidden] { display: none !important; }
 
+/* A section that folds away (portfolio). The heading row is the <summary> of a
+   <details class="fold">; select it to close or open the section. The chevron
+   is drawn with the one on the stops, in section 8. */
+.sec--fold { padding-bottom: 0; }
+.fold > summary { display: flex; align-items: flex-start; gap: 0.75rem 1.25rem; padding-bottom: 1.5rem; list-style: none; cursor: pointer; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary h2 { transition: background-color 0.2s; }
+@media (hover: hover) { .fold > summary:hover h2 { background: var(--blue); } }   /* not on touch, where hover sticks after a tap */
+.fold > summary .sec__hint { flex: none; padding-top: 0.45rem; white-space: nowrap; }
+.fold > summary:focus-visible { outline: none; }
+.fold > summary:focus-visible h2 { outline: 3px solid var(--blue); outline-offset: 3px; }
+.fold > .works { padding-bottom: 3.5rem; }
+
 .indent { margin-left: calc(var(--when) + var(--railcol)); max-width: var(--measure); }
 
 
@@ -250,15 +263,17 @@ a:hover { text-decoration-color: var(--blue); text-decoration-thickness: 0.16em;
 .stop__place::before { content: "· "; }
 .stop > summary:hover .stop__role { text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 0.14em; text-underline-offset: 0.2em; }
 
-/* the chevron */
-.stop > summary::after {
-  content: ""; grid-column: 4; grid-row: 1; justify-self: end; margin-top: 0.1rem; width: 2rem; height: 2rem;
+/* the chevron, on a stop and on a folding section */
+.stop > summary::after, .fold > summary::after {
+  content: ""; flex: none; width: 2rem; height: 2rem;
   background: var(--ink);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 13l7 7 7-7'/%3E%3C/svg%3E") center / contain no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 13l7 7 7-7'/%3E%3C/svg%3E") center / contain no-repeat;
   transition: transform 0.35s var(--ease);
 }
-.stop[open] > summary::after { transform: rotate(180deg); }
+.stop > summary::after { grid-column: 4; grid-row: 1; justify-self: end; margin-top: 0.1rem; }
+.fold > summary::after { margin: 0.15rem 0 0 auto; }
+.stop[open] > summary::after, .fold[open] > summary::after { transform: rotate(180deg); }
 
 .stop__body { padding: 0.1rem 2.75rem 1.9rem calc(var(--when) + var(--railcol)); max-width: calc(var(--when) + var(--railcol) + var(--measure)); }
 .lines li { position: relative; padding-left: 1.2rem; }
@@ -315,10 +330,19 @@ a:hover { text-decoration-color: var(--blue); text-decoration-thickness: 0.16em;
 }
 .works > .work:first-child::after { top: calc(var(--markc) - 0.75rem); }
 
-.exhibit img { width: 100%; border: 1px solid var(--rule); border-radius: var(--radius); }
-/* an app icon instead of a picture: shown at its own size inside the same frame */
-.exhibit--mark { display: grid; place-items: center; aspect-ratio: 16 / 9; border: 1px solid var(--rule); border-radius: var(--radius); }
-.exhibit--mark img { width: 8rem; border: 0; }
+.exhibit img, .exhibit svg { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: var(--radius); }
+/* an app icon above the picture: at its own size, with no frame */
+.exhibit picture { display: block; }
+.exhibit .exhibit__mark { width: 6rem; margin-bottom: 1rem; border: 0; border-radius: 0; }
+/* a drawn diagram in place of a picture (Messor): lines and roundels like the
+   page's own, labels in the page's typeface. Sizes are in the drawing's grid;
+   the drawing's own colours are set on its shapes in the page. */
+.map__line { fill: none; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+.map__stop { fill: var(--paper); stroke: var(--ink); stroke-width: 5; }
+.map__hub { stroke-width: 6; }
+.map__m { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.map__name { font-size: 19px; font-weight: 750; fill: var(--ink); }
+.map__sub { font-size: 16px; font-weight: 500; fill: var(--ink-2); }
 .work h3 { font-size: var(--fs-role); font-weight: 750; line-height: 1.2; letter-spacing: -0.008em; }
 .work h3 a { text-decoration-color: var(--line); text-decoration-thickness: 0.12em; }
 .work__text { max-width: var(--measure); }
@@ -364,6 +388,7 @@ a:hover { text-decoration-color: var(--blue); text-decoration-thickness: 0.16em;
   .stop > summary::before, .stop__row::before { grid-column: 1; grid-row: 1 / span 2; justify-self: start; margin-top: 0.2rem; }
   .stop--transfer > summary::before, .stop--transfer .stop__row::before { margin-left: 0.25rem; }
   .stop > summary::after { grid-column: 3; grid-row: 1 / span 2; margin-top: 1.2rem; width: 1.75rem; height: 1.75rem; }
+  .fold > summary::after { width: 1.75rem; height: 1.75rem; }
   .stop::before { left: calc(0.75rem - var(--rail) / 2); }
   .stop--transfer::before { left: 0.625rem; }
   .stop::after { left: var(--railcol); }
@@ -382,8 +407,8 @@ a:hover { text-decoration-color: var(--blue); text-decoration-thickness: 0.16em;
 /* the unfold: the stop opens in place while the line keeps running */
 @supports (interpolate-size: allow-keywords) {
   :root { interpolate-size: allow-keywords; }
-  .stop::details-content { block-size: 0; overflow-y: clip; opacity: 0; transition: block-size 0.45s var(--ease), opacity 0.3s ease, content-visibility 0.45s allow-discrete; }
-  .stop[open]::details-content { block-size: auto; opacity: 1; }
+  .stop::details-content, .fold::details-content { block-size: 0; overflow-y: clip; opacity: 0; transition: block-size 0.45s var(--ease), opacity 0.3s ease, content-visibility 0.45s allow-discrete; }
+  .stop[open]::details-content, .fold[open]::details-content { block-size: auto; opacity: 1; }
 }
 
 /* home: the line draws down from the head, then the roundels land */
@@ -396,16 +421,16 @@ a:hover { text-decoration-color: var(--blue); text-decoration-thickness: 0.16em;
 @keyframes land { from { transform: scale(0); } }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; animation: none !important; }
+  *, *::before, *::after, .stop::details-content, .fold::details-content { transition: none !important; animation: none !important; }
 }
 
 @media print {
   :root { --fs-body: 11pt; --fs-lede: 11pt; --fs-role: 13pt; }
   body { display: block; }
-  .skip, .head, .actions, .toggle-all, .sec__hint, .foot, .stop > summary::after { display: none; }
+  .skip, .head, .actions, .toggle-all, .sec__hint, .foot, .stop > summary::after, .fold > summary::after { display: none; }
   .title { padding-block: 1rem; }
   .sec { padding-bottom: 1.25rem; break-inside: auto; }
   .stop > summary, .item, .pairs > div, .work { break-inside: avoid; }
-  .stop::details-content { content-visibility: visible; block-size: auto; opacity: 1; }
+  .stop::details-content, .fold::details-content { content-visibility: visible; block-size: auto; opacity: 1; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
