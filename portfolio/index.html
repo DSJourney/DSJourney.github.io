@@ -76,7 +76,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
          to the heading in step with the number of projects. -->
     <section class="sec sec--fold" aria-labelledby="ai">
       <details class="fold" open>
-      <summary><h2 id="ai">Built with AI</h2> <span class="sec__hint">2 projects</span></summary>
+      <summary><h2 id="ai">Built with AI</h2> <span class="sec__hint">3 projects</span></summary>
       <!-- To add a project, copy one <article class="work"> block. -->
       <div class="works" data-line="ai">
 
@@ -141,6 +141,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <p><b>AI in the build:</b> Built with Claude Code from my description of a routine I used to do by hand, with tests that run offline and secret scanning on every commit.</p>
             <p><b>Stack:</b> Python, Docker, Telegram Bot API, any OpenAI-compatible model (Mistral by default), Mealie, Obsidian.</p>
             <p class="work__where">Self-hosted</p>
+          </div>
+        </article>
+
+        <article class="work">
+          <figure class="exhibit">
+            <img class="exhibit__mark" src="/assets/img/edictum.svg" alt="Edictum icon: a map pin with a house inside." width="96" height="96" loading="lazy">
+            <img src="/assets/img/edictum-max-bid.webp" alt="Edictum's detail panel on demo data: an auction scored 86 out of 100, and the max-bid calculator recommending a highest bid of 251,600 euros for a local price of 3,100 euros per square metre." width="836" height="1368" loading="lazy">
+          </figure>
+          <div class="work__text">
+            <h3>Edictum</h3>
+            <p><b>Goal:</b> A private tool my family uses to screen property auctions published on Spain's official auction portal. It collects the public listings for the provinces we follow, adds cadastre data, and gives each one a score from 0 to 100, so we know which deserve a closer look. A calculator then works out the highest bid that still leaves the margin we want after transfer tax, prior charges and costs.</p>
+            <p><b>AI in the product:</b> None, on purpose. The score is a set of written rules, and every point it gives or takes away is explained on screen, because a misread legal detail here costs real money.</p>
+            <p><b>AI in the build:</b> Written with Gemini, then reviewed in three rounds by a separate Claude Code session that had to reproduce each problem before reporting it, and re-checked the earlier fixes each round.</p>
+            <p><b>Stack:</b> Python, FastAPI, SQLite, Playwright, Leaflet, Docker, Tailscale.</p>
+            <p class="work__where">Self-hosted · <a href="/assets/media/edictum-demo.mp4" target="_blank" rel="noopener">Screen recording</a> <span class="note">(43 s, no sound)</span> · <a href="/assets/media/edictum-sample-dossier.pdf" target="_blank" rel="noopener">Sample dossier</a> <span class="note">(PDF)</span></p>
+            <p class="note">The picture, the recording and the dossier show demo data: invented auctions, not real listings.</p>
           </div>
         </article>
 

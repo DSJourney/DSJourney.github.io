@@ -34,6 +34,7 @@ assets/css/site.css     The only stylesheet
 assets/js/site.js       "Expand all" on the resume; opens everything before printing
 assets/fonts/           Sofia Sans, hosted here (see OFL.txt)
 assets/img/             Photos, project images, icons, link-preview card
+assets/media/           Screen recordings and sample files linked from the portfolio
 favicon.svg             Browser tab icon
 robots.txt, sitemap.xml For search engines
 .nojekyll               Tells GitHub Pages to serve the files untouched
@@ -91,7 +92,9 @@ The experience section is a line of stops. Each role is one `<details class="sto
 
 In `portfolio/index.html`, copy one `<article class="work">` block inside the right section and change the link, image and text. Put the image in `assets/img/` and give the `<img>` its real `width` and `height`, plus an `alt` text that says what the picture shows. If the project has its own icon, put it first inside the `<figure class="exhibit">` as `<img class="exhibit__mark">`, as Monkiness and Messor do; it is shown small, above the picture.
 
-Each portfolio section folds away when its heading is selected. The number beside the heading ("2 projects") is plain text: change it when you add or remove a project. To start a section closed, take the word `open` off its `<details class="fold" open>`.
+A short screen recording or a sample file goes in `assets/media/` and is linked from the project's closing line, with its length or file type in brackets after the link, as Edictum does. The page never plays a video itself. For a private tool, show demo data only in pictures, recordings and sample files, say so in a line under the closing line and inside each file, and leave out the repository link: the closing line reads "Self-hosted".
+
+Each portfolio section folds away when its heading is selected. The number beside the heading ("3 projects") is plain text: change it when you add or remove a project. To start a section closed, take the word `open` off its `<details class="fold" open>`.
 
 The Messor picture is a diagram drawn in the page itself (the `<svg class="map">` block), not an image file. Its labels are ordinary text inside `<tspan>` tags and can be edited in place.
 
