@@ -258,7 +258,7 @@ A year between employers (`<details class="stop stop--transfer">`). The rail bec
 Each section (`.sec`) starts with a 2px ink rule across the full width. The heading is a black plate with white text (body size, weight 700) hanging directly from that rule: its top edge touches the rule and only its bottom corners are rounded. This is deliberate; do not add space between the rule and the plate. A short hint (`.sec__hint`) and the Expand all button can sit on the same row.
 
 ### The folding section
-On the portfolio each section folds away. The section is `<section class="sec sec--fold">` holding a native `<details class="fold" open>`; its `<summary>` is the heading row: the sign plate, a count in the hint style ("2 projects") and, at the far right, the same chevron the stops use. Selecting anywhere on the row closes or opens the section; the chevron points down when closed and up when open. On hover the plate turns blue, as a filled button does. Keyboard focus draws the blue outline around the plate, not the whole row. Sections start open; take `open` off to start one closed. It works without JavaScript.
+On the portfolio each section folds away. The section is `<section class="sec sec--fold">` holding a native `<details class="fold" open>`; its `<summary>` is the heading row: the sign plate, a count in the hint style ("3 projects") and, at the far right, the same chevron the stops use. Selecting anywhere on the row closes or opens the section; the chevron points down when closed and up when open. On hover the plate turns blue, as a filled button does. Keyboard focus draws the blue outline around the plate, not the whole row. Sections start open; take `open` off to start one closed. It works without JavaScript.
 
 ### Enamel plate buttons
 - **Filled (`.btn`):** ink background, white text, 2px ink border, 0.375rem corners, padding 0.7rem by 1.2rem. Hover turns the fill and border blue. Used for the one main action in a group.
@@ -267,13 +267,19 @@ On the portfolio each section folds away. The section is `<section class="sec se
 - **Expand all (`.toggle-all`):** a smaller outlined plate (padding 0.3rem by 0.8rem, 0.9375rem type) pushed to the right end of the section head.
 
 ### The work row
-One project on the portfolio (`<article class="work">` inside `<div class="works">`). A roundel on the rail, then a picture column (`.exhibit`) and a text column. `data-line` on `.works` picks the colour: `ai` violet, `ds` teal, `pm` pink. Pictures have a 1px hairline border and small corners. The picture column may hold, from top to bottom, an app icon and then a picture or a drawn diagram. The project name is at role size; when it is a link its underline is in the line colour. Labels inside the text ("Goal:", "Stack:") are weight 700, and the closing line (`.work__where`) is weight 700. A section with a single project shows the roundel without a rail.
+One project on the portfolio (`<article class="work">` inside `<div class="works">`). A roundel on the rail, then a picture column (`.exhibit`) and a text column. `data-line` on `.works` picks the colour: `ai` violet, `ds` teal, `pm` pink. Pictures have a 1px hairline border and small corners. The picture column may hold, from top to bottom, an app icon and then a picture or a drawn diagram. The project name is at role size; when it is a link its underline is in the line colour. Labels inside the text ("Goal:", "Stack:") are weight 700, and the closing line (`.work__where`) is weight 700. The closing line says where the project lives: a link to its repository, or "Self-hosted" for a private one. It may be followed by links to a recording or a sample file, separated by a middle dot. A section with a single project shows the roundel without a rail.
 
 ### The app icon
 A project that has its own icon shows it above its picture: an `<img class="exhibit__mark">` as the first thing in the `.exhibit`, 6rem wide, with no frame, 1rem above the picture. The icon keeps its own shape and colours. An icon that moves (Messor's walking ants) sits in a `<picture>` whose first `<source>` gives the still version to visitors who asked for less motion.
 
 ### The drawn diagram
 Where a project has no screen to show (Messor), the picture is a diagram drawn as inline SVG (`<svg class="map">`) in the same 1px frame. It borrows the page's own parts: thick round-ended lines, white roundels with an ink ring, a larger roundel for the hub, names at weight 750 and one or two short lines beneath in ink 2. Because it is inline, the labels are set in Sofia Sans. Its line colours and the cream ground of the home region (`#F3E8D2`) come from the project's icon and are written on the shapes themselves, not in the stylesheet; they are not site colours, so the diagram reads as that project's picture. It carries a `<title>` and a `<desc>` that say in words what it shows.
+
+### Recordings and sample files
+A project may offer a short screen recording, or a sample of what it produces (Edictum has both). They are files in `assets/media/`, linked from the closing line and opened in a new tab. Nothing plays or loads on the page itself: there is no `<video>` element, no player and no autoplay. The project's still picture is the version for anyone who does not follow the link, including visitors who asked for less motion.
+- The link text names the thing ("Screen recording", "Sample dossier"). A `.note` after it says what to expect before the click: the length and "no sound" for a recording, the file type for a document.
+- A recording is silent, 30 to 45 seconds long, and shows one task from start to finish. It is an MP4 (H.264), no wider than 1280px, so it plays in every browser and stays small.
+- Pictures, recordings and sample files of a private tool show demo data only: no real records, notes or host names. A short line in the note style, under the closing line, says so in plain words. The files say it too, because they can be opened without the page: a recording carries a label strip above the picture, and a sample document a line in its top margin.
 
 ### Plain rows
 For content that is not on a line.
@@ -314,6 +320,7 @@ On the 404 page the rail stops level with the heading and ends in a short ink ba
 - **Do** give an app icon the class `exhibit__mark` so it is shown at its own size above the picture, not stretched to fill the picture column.
 - **Do** keep the count beside a folding section's heading in step with the number of projects in it.
 - **Do** give a moving image a still version for visitors who asked for less motion.
+- **Do** link a screen recording or a sample file from the project's closing line, and say its length or file type beside the link.
 
 ### Don't:
 - **Don't** add a second typeface, italics or all-capitals labels.
@@ -325,3 +332,5 @@ On the 404 page the rail stops level with the heading and ends in a short ink ba
 - **Don't** open several roles by default, and don't open any by default on a phone.
 - **Don't** give a transfer stop a thick coloured rail, a full-size roundel or a bullet list: it is a year between employers, not a role.
 - **Don't** add small label lines above headings; the sign plate is the only section label.
+- **Don't** put a video player on a page or play anything by itself; a recording is a link.
+- **Don't** show real data from a private tool in a picture, a recording or a sample file.

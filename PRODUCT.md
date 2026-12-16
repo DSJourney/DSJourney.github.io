@@ -37,6 +37,7 @@ Static HTML and CSS served by GitHub Pages from the root of the `master` branch.
 - Confirmed by the owner: no phone number anywhere, and one contact email on every page.
 - Confirmed by the owner: the head shows a home icon instead of the name, and the foot carries only the contact links, so the name is not repeated.
 - Confirmed by the owner: on the resume, Experience comes straight after the summary and Core Competencies follows it. The 2020 entry ("U.S. Relocation", the PDF's own title for it, with the PMP and the Data Science Career Track beneath) stays on the timeline so the year is accounted for, and unfolds to a short note: the move to the United States, the wait for work authorization, and the month at Lucid Motors before Meta. The PDF gives 2020 one line and does not mention Lucid Motors, for space; the two are meant to differ here.
+- Confirmed by the owner: private projects (Messor, Edictum) carry no repository link and read "Self-hosted". Their pictures, recordings and sample files show demo data only: no real records, notes or host names.
 - The resume PDF is the source of truth for everything it covers. As of the PDF made on 15 December 2026 at 10:08 UTC, every sentence the two share is the same, word for word. The web resume also keeps earlier roles, coursework and volunteering from the previous version of the site, word for word. Do not add claims that are in neither.
 
 ## Brand Commitments
@@ -46,7 +47,7 @@ None recorded. The full name, "Diego Losada Cavestany", appears once per page: a
 ## Evidence on Hand
 
 - Resume PDF: `resume/resume.pdf`.
-- Project images: `assets/img/`.
+- Project images: `assets/img/`. Screen recordings and sample files: `assets/media/`.
 - Public project repositories linked from the portfolio.
 - No testimonials, press or logos. Do not invent any.
 

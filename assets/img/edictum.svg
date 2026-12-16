@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="128" height="128" role="img" aria-labelledby="t">
+  <title id="t">Edictum: a map pin with a house inside</title>
+  <!-- The Edictum app icon, from src/edictum/web/static/icon.svg in the Edictum repository. -->
+  <rect width="64" height="64" rx="16" fill="#0f172a" />
+  <g transform="translate(10 10) scale(1.8333)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 21.5s-7-5.9-7-11.2a7 7 0 1 1 14 0c0 5.3-7 11.2-7 11.2z" stroke="#ffffff" stroke-width="1.85" />
+    <path d="M8.7 10.6L12 7.8l3.3 2.8" stroke="#14b8a6" stroke-width="2" />
+    <path d="M9.6 10.4v3.1h4.8v-3.1" stroke="#14b8a6" stroke-width="1.8" />
+  </g>
+</svg>
